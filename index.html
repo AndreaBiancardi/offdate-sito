@@ -224,6 +224,27 @@
   .msg { font-size:15px; color:var(--accent); text-align:center; }
   .done img { width:76px; height:76px; border-radius:20px; }
 
+  /* computer: le schede stanno tutte in vista, in griglia (niente scorrimento laterale) */
+  @media (min-width:900px) {
+    .slides { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); overflow:visible; padding:6px 32px 10px; }
+    .slide { flex:none; }
+    .vis { height:250px; }
+    .pcard { width:170px; height:220px; }
+    .pcard b { font-size:24px; }
+    .clock { right:14px; bottom:14px; }
+    .duo img.a { width:96px; height:96px; }
+    .duo img.ic { width:50px; height:50px; margin:0 -16px; }
+    .day { width:62px; height:84px; border-radius:16px; }
+    .day b { font-size:19px; }
+    .mini { width:84%; transform:none; }
+    .txt h3 { font-size:24px; }
+    .dots { display:none; }
+    .safe { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); overflow:visible; margin:0; padding:4px 0 0; gap:18px; }
+    .scard { flex:none; }
+  }
+  /* mouse: le file di schede si possono trascinare */
+  .slides.drag, .safe.drag { cursor:grabbing; scroll-snap-type:none; user-select:none; }
+
   /* animazioni */
   @keyframes float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-12px); } }
   @keyframes notif { 0% { transform:translateY(-130%); opacity:0; } 7%,62% { transform:none; opacity:1; } 70%,100% { transform:translateY(-130%); opacity:0; } }
@@ -462,11 +483,23 @@
   ['pointerdown', 'wheel', 'touchstart'].forEach((ev) => s.addEventListener(ev, stop, { passive: true }));
   new IntersectionObserver(([e]) => (seen = e.isIntersecting), { threshold: 0.5 }).observe(s);
   setInterval(() => {
-    if (!auto || !seen) return;
+    if (!auto || !seen || s.scrollWidth <= s.clientWidth + 4) return;
     const w = s.firstElementChild.getBoundingClientRect().width + 18;
     const max = s.scrollWidth - s.clientWidth;
     s.scrollTo({ left: s.scrollLeft >= max - 4 ? 0 : Math.min(max, s.scrollLeft + w), behavior: 'smooth' });
   }, 3500);
+
+  // con il mouse le file di schede si trascinano (sul telefono si scorrono con il dito)
+  document.querySelectorAll('.slides, .safe').forEach((row) => {
+    let x0 = 0, l0 = 0, down = false;
+    row.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || row.scrollWidth <= row.clientWidth) return;
+      down = true; x0 = e.clientX; l0 = row.scrollLeft; row.classList.add('drag');
+    });
+    addEventListener('pointermove', (e) => { if (down) row.scrollLeft = l0 - (e.clientX - x0); });
+    addEventListener('pointerup', () => { if (!down) return; down = false; row.classList.remove('drag'); });
+    row.addEventListener('dragstart', (e) => e.preventDefault());
+  });
 
   // lista d'attesa
   const f = document.querySelector('#join-form form'), msg = f.querySelector('.msg'), btn = f.querySelector('button');
