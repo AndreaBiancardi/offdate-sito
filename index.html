@@ -4,120 +4,375 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Offdate · Meno chat, più serate vere · Milano</title>
-<meta name="description" content="Offdate: meno chat, più serate vere. Like reciproco, scegliete la sera e il tavolo lo prenotiamo noi in un locale di Milano.">
+<meta name="description" content="Offdate: meno chat, più serate vere. Se vi piacete scegliete la sera e il tavolo lo prenotiamo noi in un locale partner di Milano. Entra in lista d'attesa.">
 <meta property="og:title" content="Offdate · Meno chat, più serate vere">
 <meta property="og:description" content="Partiamo da Milano. Entra in lista d'attesa.">
 <meta property="og:image" content="https://offdate.it/og.png">
+<meta property="og:url" content="https://offdate.it/">
 <meta name="theme-color" content="#FFFCFA">
 <link rel="icon" href="/icon.png">
 <link rel="apple-touch-icon" href="/icon.png">
 <style>
-  @font-face { font-family:'DM Serif Display'; src:url(/fonts/DMSerifDisplay-Regular.ttf) format('truetype'); font-display:swap; }
-  @font-face { font-family:'DM Serif Display'; font-style:italic; src:url(/fonts/DMSerifDisplay-Italic.ttf) format('truetype'); font-display:swap; }
-  @font-face { font-family:'DM Sans'; font-weight:400; src:url(/fonts/DMSans-Regular.ttf) format('truetype'); font-display:swap; }
-  @font-face { font-family:'DM Sans'; font-weight:600; src:url(/fonts/DMSans-SemiBold.ttf) format('truetype'); font-display:swap; }
-  @font-face { font-family:'DM Sans'; font-weight:700; src:url(/fonts/DMSans-Bold.ttf) format('truetype'); font-display:swap; }
-  :root { --bg:#FFFCFA; --text:#3B2230; --muted:#86626D; --primary:#E7795E; --accent:#C2553B; --soft:#FDE3D7; --card:#fff; --border:#F0D9CB; }
+  @font-face { font-family:'OffSerif'; src:url(/fonts/DMSerifDisplay-Regular.ttf) format('truetype'); font-display:swap; }
+  @font-face { font-family:'OffSerif'; font-style:italic; src:url(/fonts/DMSerifDisplay-Italic.ttf) format('truetype'); font-display:swap; }
+  @font-face { font-family:'OffSans'; font-weight:400; src:url(/fonts/DMSans-Regular.ttf) format('truetype'); font-display:swap; }
+  @font-face { font-family:'OffSans'; font-weight:600; src:url(/fonts/DMSans-SemiBold.ttf) format('truetype'); font-display:swap; }
+  @font-face { font-family:'OffSans'; font-weight:700; src:url(/fonts/DMSans-Bold.ttf) format('truetype'); font-display:swap; }
+  :root { --bg:#FFFCFA; --text:#3B2230; --muted:#86626D; --primary:#E7795E; --accent:#C2553B; --soft:#FDE3D7; --cream:#FFF2EA; --card:#fff; --border:#F0D9CB; --grad:linear-gradient(135deg,#F6A17F,#DE5B67); }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.6 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif; }
-  .wrap { max-width:760px; margin:0 auto; padding:24px 20px 64px; }
-  header { display:flex; align-items:center; gap:12px; }
-  header a.brand { color:inherit; text-decoration:none; display:flex; align-items:center; gap:10px; font:26px/1 'DM Serif Display', serif; }
-  header a.brand i { color:var(--primary); }
-  header img { width:40px; height:40px; border-radius:11px; }
-  nav { margin-left:auto; display:flex; gap:16px; font-size:15px; }
-  nav a { color:var(--muted); text-decoration:none; }
-  h1, h2 { font-family:'DM Serif Display', serif; font-weight:400; }
-  h1 { font-size:clamp(40px, 9vw, 64px); line-height:1.04; margin:56px 0 18px; letter-spacing:-.5px; }
-  h1 em, h2 em { color:var(--primary); }
-  h2 { font-size:26px; line-height:1.2; margin:32px 0 8px; }
-  .kicker { color:var(--accent); font-weight:700; letter-spacing:2.5px; text-transform:uppercase; font-size:13px; margin-top:48px; }
-  .kicker + h1 { margin-top:12px; }
-  .lead { font-size:20px; color:var(--muted); max-width:580px; }
-  .steps { display:grid; gap:14px; margin:40px 0; }
-  .card { background:var(--card); border:1px solid var(--border); border-radius:22px; padding:20px 22px; }
-  .card b { color:var(--accent); }
-  .pills { display:flex; flex-wrap:wrap; gap:10px; margin:8px 0 0; padding:0; list-style:none; }
-  .pills li { background:var(--soft); color:var(--accent); border-radius:999px; padding:7px 14px; font-weight:600; font-size:15px; margin:0; }
+  html { scroll-behavior:smooth; scroll-padding-top:90px; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.6 'OffSans', -apple-system, BlinkMacSystemFont, sans-serif; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 20px; }
+  .narrow { max-width:760px; }
+  h1, h2, h3, .serif { font-family:'OffSerif', serif; font-weight:400; }
+  h1 em, h2 em, h3 em { color:var(--primary); }
   a { color:var(--accent); }
-  ul { padding-left:22px; } li { margin:4px 0; } p { margin:6px 0; }
-  .join { background:var(--card); border:1px solid var(--border); border-radius:26px; padding:26px 22px; margin:36px 0; box-shadow:0 18px 40px rgba(59,34,48,.07); }
-  .join h2 { margin-top:0; }
-  .join form { display:grid; gap:14px; margin-top:16px; }
+  p { margin:6px 0; } ul { padding-left:22px; } li { margin:4px 0; }
+
+  /* intestazione fissa */
+  .top { position:sticky; top:12px; z-index:20; margin:12px auto 0; max-width:1080px; padding:0 12px; }
+  .bar { display:flex; align-items:center; gap:12px; background:rgba(255,252,250,.86); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border:1px solid var(--border); border-radius:999px; padding:8px 8px 8px 12px; box-shadow:0 10px 30px rgba(59,34,48,.08); }
+  .brand { color:inherit; text-decoration:none; display:flex; align-items:center; gap:10px; font:26px/1 'OffSerif', serif; }
+  .brand i { color:var(--primary); }
+  .brand img { width:38px; height:38px; border-radius:10px; }
+  .bar nav { margin-left:auto; display:flex; gap:20px; font-size:15px; font-weight:600; }
+  .bar nav a { color:var(--muted); text-decoration:none; }
+  @media (max-width:760px) { .bar nav { display:none; } .bar .btn { margin-left:auto; } }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; text-decoration:none; font:700 16px/1 'OffSans', sans-serif; color:#fff; border:0; border-radius:999px; padding:13px 20px; cursor:pointer; background:var(--grad); box-shadow:0 8px 20px rgba(222,91,103,.25); white-space:nowrap; }
+  .btn.big { font-size:18px; padding:17px 28px; }
+  .btn.ghost { background:#fff; color:var(--text); border:1.5px solid var(--border); box-shadow:none; }
+  .btn:disabled { opacity:.6; cursor:default; }
+  .pill { display:inline-flex; align-items:center; gap:8px; background:var(--soft); color:var(--accent); border-radius:999px; padding:7px 14px; font-weight:700; font-size:14px; }
+  .dot { width:8px; height:8px; border-radius:50%; background:var(--primary); box-shadow:0 0 0 4px rgba(231,121,94,.2); }
+  .kicker { color:var(--accent); font-weight:700; letter-spacing:2.5px; text-transform:uppercase; font-size:13px; margin:0 0 8px; }
+
+  /* pagine semplici (privacy, termini) */
+  .doc h1 { font-size:clamp(36px, 7vw, 54px); line-height:1.08; margin:56px 0 16px; }
+  .doc h2 { font-size:25px; line-height:1.2; margin:32px 0 8px; }
+  .lead { font-size:19px; color:var(--muted); max-width:600px; }
+
+  /* piè di pagina */
+  footer { margin-top:80px; border-top:1px solid var(--border); padding:56px 0 40px; }
+  .fbrand { font:44px/1 'OffSerif', serif; display:flex; align-items:center; gap:14px; }
+  .fbrand img { width:56px; height:56px; border-radius:15px; }
+  .fbrand i { color:var(--primary); }
+  .tag { font:italic 24px/1.3 'OffSerif', serif; color:var(--muted); margin:14px 0 22px; }
+  .cols { display:grid; grid-template-columns:repeat(4, 1fr); gap:28px; margin:48px 0 32px; }
+  @media (max-width:760px) { .cols { grid-template-columns:1fr 1fr; } }
+  .cols b { display:block; margin-bottom:10px; }
+  .cols a { display:block; color:var(--muted); text-decoration:none; margin:8px 0; font-size:15px; }
+  .legal { color:var(--muted); font-size:14px; border-top:1px solid var(--border); padding-top:20px; display:flex; flex-wrap:wrap; gap:16px; }
+</style>
+<style>
+  section { padding:72px 0 0; }
+  .h2 { font-size:clamp(36px, 7vw, 58px); line-height:1.04; margin:0 0 10px; }
+  .sub { font:italic 21px/1.4 'OffSerif', serif; color:var(--muted); margin:0 0 26px; }
+
+  /* apertura */
+  .hero { display:grid; grid-template-columns:1.05fr .95fr; gap:40px; align-items:center; padding-top:48px; }
+  @media (max-width:860px) { .hero { grid-template-columns:1fr; gap:36px; padding-top:32px; } }
+  .hero h1 { font-size:clamp(50px, 10vw, 84px); line-height:1; margin:18px 0 18px; letter-spacing:-.5px; }
+  .hero .lead { margin-bottom:26px; }
+  .ctas { display:flex; flex-wrap:wrap; gap:12px; }
+  .small { color:var(--muted); font-size:14px; margin-top:16px; }
+
+  /* telefono */
+  .phone { width:min(340px, 86vw); margin:0 auto; aspect-ratio:9/18.5; border-radius:48px; background:#2B1923; padding:11px; box-shadow:0 40px 80px rgba(59,34,48,.25); position:relative; }
+  .screen { width:100%; height:100%; border-radius:38px; overflow:hidden; position:relative; background:var(--bg); }
+  .screen .ph { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:blur(3px) brightness(.62); transform:scale(1.08); }
+  .notif { position:absolute; left:12px; right:12px; top:44px; background:rgba(255,252,250,.95); border-radius:22px; padding:12px 14px; display:flex; gap:11px; box-shadow:0 12px 30px rgba(0,0,0,.25); animation:drop .7s .3s both cubic-bezier(.2,1.3,.4,1); }
+  .notif img { width:38px; height:38px; border-radius:10px; flex:none; }
+  .notif b { display:block; font-size:14px; }
+  .notif span { font-size:13px; color:var(--muted); line-height:1.35; display:block; }
+  .notif small { position:absolute; right:14px; top:12px; color:var(--muted); font-size:11px; }
+  @keyframes drop { from { transform:translateY(-30px); opacity:0; } to { transform:none; opacity:1; } }
+  .ticket { position:absolute; left:16px; right:16px; bottom:22px; background:#fff; border-radius:26px; overflow:hidden; box-shadow:0 20px 40px rgba(0,0,0,.3); }
+
+  /* biglietto (usato anche nei passaggi) */
+  .tk-top { position:relative; height:120px; overflow:hidden; }
+  .tk-top img { position:absolute; inset:-20px; width:calc(100% + 40px); height:calc(100% + 40px); object-fit:cover; filter:blur(10px) brightness(.7); }
+  .tk-top div { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; color:var(--cream); text-align:center; }
+  .lock { width:34px; height:34px; border-radius:50%; background:rgba(255,252,250,.92); display:flex; align-items:center; justify-content:center; margin-bottom:6px; }
+  .tk-top b { font:400 21px/1.1 'OffSerif', serif; }
+  .tk-top span { font-size:12px; }
+  .tk-bot { padding:14px 18px 16px; display:flex; align-items:flex-end; gap:10px; }
+  .tk-bot p { margin:0; }
+  .tk-k { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--accent); }
+  .tk-d { font:400 26px/1.05 'OffSerif', serif; }
+  .tk-d i { color:var(--primary); }
+  .ok { margin-left:auto; background:var(--primary); color:#fff; border-radius:999px; padding:6px 11px; font-size:10px; font-weight:700; letter-spacing:1px; white-space:nowrap; }
+
+  /* blocchi colorati */
+  .block { border-radius:36px; padding:48px 0 40px; }
+  .block > .in { padding:0 32px; }
+  @media (max-width:600px) { .block > .in { padding:0 22px; } }
+  .peach { background:var(--soft); }
+  .plum { background:var(--text); color:var(--cream); }
+  .plum .sub, .plum .muted { color:#E7C9BE; }
+  .plum h2 em { color:#F3A58E; }
+  .apricot { background:var(--primary); color:var(--text); }
+  .apricot h2 em { color:#fff; }
+
+  /* passaggi a scorrimento */
+  .slides { display:flex; gap:18px; overflow-x:auto; scroll-snap-type:x mandatory; padding:6px 32px 10px; scrollbar-width:none; }
+  .slides::-webkit-scrollbar { display:none; }
+  @media (max-width:600px) { .slides { padding:6px 22px 10px; } }
+  .slide { flex:0 0 min(330px, 80%); scroll-snap-align:center; background:var(--bg); border-radius:28px; overflow:hidden; display:flex; flex-direction:column; }
+  .vis { height:300px; position:relative; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .txt { padding:20px 22px 24px; }
+  .txt .n { font-size:13px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--accent); }
+  .txt h3 { font-size:27px; line-height:1.1; margin:4px 0 6px; }
+  .txt p { color:var(--muted); font-size:16px; }
+  .dots { display:flex; justify-content:center; gap:8px; margin-top:16px; }
+  .dots i { width:8px; height:8px; border-radius:99px; background:rgba(59,34,48,.2); transition:width .25s, background .25s; }
+  .dots i.on { width:26px; background:var(--text); }
+  .plum .dots i { background:rgba(255,242,234,.3); } .plum .dots i.on { background:var(--cream); }
+
+  .pcard { width:210px; height:270px; border-radius:24px; overflow:hidden; position:relative; box-shadow:0 18px 36px rgba(59,34,48,.2); transform:rotate(-3deg); }
+  .pcard img { width:100%; height:100%; object-fit:cover; }
+  .pcard .ex { position:absolute; left:10px; top:10px; background:rgba(255,255,255,.92); border-radius:99px; padding:4px 10px; font-size:11px; font-weight:600; }
+  .pcard b { position:absolute; left:14px; bottom:12px; color:#fff; font:400 28px 'OffSerif', serif; text-shadow:0 2px 12px rgba(0,0,0,.5); }
+  .clock { position:absolute; right:22px; bottom:20px; background:var(--text); color:var(--cream); border-radius:99px; padding:8px 14px; font-size:13px; font-weight:700; }
+  .duo { display:flex; align-items:center; }
+  .duo img.a { width:130px; height:130px; border-radius:50%; object-fit:cover; border:6px solid var(--bg); box-shadow:0 12px 26px rgba(59,34,48,.18); }
+  .duo img.ic { width:64px; height:64px; border-radius:17px; margin:0 -22px; position:relative; z-index:2; border:4px solid var(--bg); }
+  .days { display:flex; gap:10px; }
+  .day { width:84px; height:104px; border-radius:20px; background:#fff; border:2px solid var(--border); display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .day small { font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--muted); }
+  .day b { font:400 26px/1.1 'OffSerif', serif; }
+  .day.sel { background:var(--primary); border-color:var(--primary); color:#fff; transform:scale(1.06); }
+  .day.sel small { color:#fff; }
+  .mini { width:270px; background:#fff; border-radius:22px; overflow:hidden; box-shadow:0 18px 36px rgba(59,34,48,.2); transform:rotate(-2deg); }
+
+  /* chat */
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:center; }
+  @media (max-width:760px) { .split { grid-template-columns:1fr; } }
+  .chatbox { background:#fff; color:var(--text); border-radius:28px; padding:20px; box-shadow:0 20px 50px rgba(0,0,0,.25); }
+  .cd { display:flex; align-items:center; gap:10px; background:var(--soft); color:var(--accent); border-radius:16px; padding:12px 14px; font-weight:700; font-size:15px; margin-bottom:14px; }
+  .bub { max-width:80%; padding:10px 15px; border-radius:20px; font-size:15px; margin:8px 0; }
+  .bub.me { margin-left:auto; background:var(--text); color:var(--cream); border-bottom-right-radius:6px; }
+  .bub.you { background:var(--soft); border-bottom-left-radius:6px; }
+  .note { text-align:center; color:var(--muted); font-size:13px; margin-top:12px; }
+  .facts { display:grid; gap:12px; margin-top:20px; }
+  .fact { display:flex; gap:12px; align-items:flex-start; }
+  .fact span { flex:none; width:30px; height:30px; border-radius:50%; background:rgba(255,242,234,.14); display:flex; align-items:center; justify-content:center; font-size:15px; }
+
+  /* sicurezza */
+  .safe { display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 20px 12px; margin:0 -20px; scrollbar-width:none; }
+  .safe::-webkit-scrollbar { display:none; }
+  .scard { flex:0 0 min(280px, 76%); scroll-snap-align:start; background:#fff; border:1px solid var(--border); border-radius:26px; padding:26px 22px; text-align:center; }
+  .scard .ic { width:56px; height:56px; border-radius:50%; background:var(--soft); display:flex; align-items:center; justify-content:center; margin:0 auto 14px; font-size:26px; }
+  .scard h3 { font-size:23px; line-height:1.15; margin:0 0 8px; }
+  .scard p { color:var(--muted); font-size:15px; }
+
+  /* locali */
+  .venue { display:grid; grid-template-columns:1.2fr .8fr; gap:28px; align-items:center; }
+  @media (max-width:760px) { .venue { grid-template-columns:1fr; } }
+  .venue ul { list-style:none; padding:0; margin:16px 0 22px; }
+  .venue li { padding-left:30px; position:relative; margin:9px 0; font-weight:600; }
+  .venue li::before { content:'✓'; position:absolute; left:0; top:0; width:22px; height:22px; border-radius:50%; background:#fff; color:var(--accent); font-size:13px; display:flex; align-items:center; justify-content:center; }
+  .apricot .btn { background:var(--text); box-shadow:none; }
+
+  /* domande */
+  details { background:#fff; border:1px solid var(--border); border-radius:20px; margin:10px 0; padding:0 22px; }
+  summary { list-style:none; cursor:pointer; padding:19px 0; font-weight:700; display:flex; align-items:center; gap:16px; }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:'+'; margin-left:auto; font-size:26px; font-weight:400; color:var(--primary); transition:transform .2s; line-height:1; }
+  details[open] summary::after { transform:rotate(45deg); }
+  details p { color:var(--muted); padding-bottom:18px; margin:0; }
+
+  /* lista d'attesa */
+  .join { background:var(--soft); border-radius:36px; padding:48px 24px; text-align:center; }
+  .join form { display:grid; gap:14px; margin:24px auto 0; max-width:520px; text-align:left; }
   .row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
   @media (max-width:520px) { .row { grid-template-columns:1fr; } }
   label { display:grid; gap:6px; font-weight:600; font-size:15px; }
-  input, select { font:inherit; color:var(--text); background:var(--bg); border:1.5px solid var(--border); border-radius:14px; padding:12px 14px; width:100%; }
+  input, select { font:inherit; color:var(--text); background:#fff; border:1.5px solid var(--border); border-radius:16px; padding:13px 15px; width:100%; }
   input:focus, select:focus { outline:none; border-color:var(--primary); }
-  .seg { display:flex; gap:8px; flex-wrap:wrap; }
-  .seg label { display:block; flex:1; min-width:80px; }
+  .seg { display:flex; gap:8px; }
+  .seg label { display:block; flex:1; }
   .seg input { position:absolute; opacity:0; width:1px; height:1px; }
-  .seg span { display:block; text-align:center; border:1.5px solid var(--border); border-radius:14px; padding:11px 10px; font-weight:600; cursor:pointer; background:var(--bg); }
-  .seg input:checked + span { background:var(--soft); border-color:var(--primary); color:var(--accent); }
+  .seg span { display:block; text-align:center; border:1.5px solid var(--border); border-radius:16px; padding:12px 8px; font-weight:600; cursor:pointer; background:#fff; }
+  .seg input:checked + span { background:var(--primary); border-color:var(--primary); color:#fff; }
   .seg input:focus-visible + span { outline:2px solid var(--primary); outline-offset:2px; }
-  .check { display:flex; gap:10px; align-items:flex-start; font-weight:400; font-size:15px; color:var(--muted); }
+  .check { display:flex; gap:10px; align-items:flex-start; font-weight:400; font-size:14px; color:var(--muted); }
   .check input { width:20px; height:20px; margin-top:2px; flex:none; accent-color:var(--primary); }
   .hp { position:absolute; left:-9999px; }
-  button { font:inherit; font-weight:700; font-size:18px; color:#fff; border:0; border-radius:999px; padding:15px 22px; cursor:pointer; background:linear-gradient(135deg,#F6A17F,#DE5B67); }
-  .cta { display:inline-block; text-decoration:none; font-weight:700; font-size:18px; color:#fff; border-radius:999px; padding:14px 24px; background:linear-gradient(135deg,#F6A17F,#DE5B67); }
-  button:disabled { opacity:.6; cursor:default; }
-  .msg { font-size:15px; color:var(--accent); min-height:1px; }
-  .done { text-align:center; padding:10px 0; }
-  .done img { width:72px; height:72px; border-radius:18px; }
-  footer { margin-top:56px; color:var(--muted); font-size:14px; display:flex; flex-wrap:wrap; gap:16px; }
-  footer a { color:var(--muted); }
+  .msg { font-size:15px; color:var(--accent); text-align:center; }
+  .done img { width:76px; height:76px; border-radius:20px; }
+  @media (prefers-reduced-motion:reduce) { .notif { animation:none; } html { scroll-behavior:auto; } }
 </style>
-
 </head>
-<body><div class="wrap">
-<header><a class="brand" href="/"><img src="/icon.png" alt=""><span>Off<i>date</i></span></a>
-<nav><a href="/privacy/">Privacy</a><a href="/termini/">Termini</a></nav></header>
-<p class="kicker">Partiamo da Milano</p>
-<h1>Meno chat.<br><em>Più serate vere.</em></h1>
-<p class="lead">Se il like è reciproco, scegliete la sera e il tavolo lo prenotiamo noi in un locale partner. Voi dovete solo presentarvi.</p>
-<p style="margin-top:24px"><a class="cta" href="#lista">Entra in lista d’attesa</a></p>
-<div class="steps">
-  <div class="card"><b>1 · Una selezione al giorno</b><br>Ogni giorno alle 14:00, pochi profili scelti per te. Niente scroll infinito.</div>
-  <div class="card"><b>2 · Match → scegliete la serata</b><br>Niente chat: proponi le sere in cui sei libero, l’altra persona ne sceglie una.</div>
-  <div class="card"><b>3 · Il tavolo lo prenotiamo noi</b><br>Il locale si svela 24 ore prima. Confermate la presenza e ci si vede lì. 🥂</div>
-</div>
-<ul class="pills"><li>Profili verificati con un selfie</li><li>Solo locali pubblici</li><li>Il numero solo se vuoi</li></ul>
-<section class="join" id="lista">
-<div id="join-form">
-<h2>Entra in <em>lista d’attesa</em></h2>
-<p>Apriamo a piccoli gruppi. Lasciaci nome ed email: ti scriviamo quando tocca a te.</p>
-<form novalidate>
-  <div class="row">
-    <label>Nome<input name="first_name" autocomplete="given-name" maxlength="40" required></label>
-    <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+<body>
+<div class="top"><div class="bar">
+  <a class="brand" href="/"><img src="/icon.png" alt=""><span>Off<i>date</i></span></a>
+  <nav><a href="/#come-funziona">Come funziona</a><a href="/#sicurezza">Sicurezza</a><a href="/#domande">Domande</a><a href="/#locali">Per i locali</a></nav>
+  <a class="btn" href="/#lista">Entra in lista</a>
+</div></div>
+<main class="wrap">
+<div class="hero">
+  <div>
+    <span class="pill"><span class="dot"></span>In arrivo a Milano</span>
+    <h1>Meno chat.<br><em>Più serate vere.</em></h1>
+    <p class="lead">Offdate è l’app di incontri senza chat infinite. Se vi piacete, scegliete la sera e il tavolo lo prenotiamo noi, in un locale partner di Milano. Voi dovete solo presentarvi.</p>
+    <div class="ctas"><a class="btn big" href="#lista">Entra in lista d’attesa</a><a class="btn big ghost" href="#come-funziona">Come funziona</a></div>
+    <p class="small">Gratis · solo maggiorenni · Partiamo da Milano</p>
   </div>
-  <div><div style="font-weight:600;font-size:15px;margin-bottom:6px">Sono</div>
-  <div class="seg">
-    <label><input type="radio" name="gender" value="donna"><span>Donna</span></label>
-    <label><input type="radio" name="gender" value="uomo"><span>Uomo</span></label>
-    <label><input type="radio" name="gender" value="altro"><span>Altro</span></label>
+  <div class="phone" aria-hidden="true"><div class="screen">
+    <img class="ph" src="/img/locale.jpg" alt="">
+    <div class="notif"><img src="/icon.png" alt=""><div><b>Appuntamento confermato! 🥂</b><span>Venerdì alle 19:30. Il locale ti verrà svelato 24 ore prima.</span></div><small>ora</small></div>
+    <div class="ticket">
+  <div class="tk-top"><img src="/img/locale.jpg" alt=""><div><span class="lock"><svg width="16" height="16" viewBox="0 0 24 24" fill="#3B2230"><path d="M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V8a3 3 0 0 0-6 0z"/></svg></span><b>Il locale si svela</b><span>24 ore prima</span></div></div>
+  <div class="tk-bot"><div><p class="tk-k">Il vostro appuntamento</p><p class="tk-d">Venerdì<br>ore <i>19:30</i></p></div><span class="ok">CONFERMATO ✓</span></div>
+</div>
   </div></div>
-  <label class="hp" aria-hidden="true">Lascia vuoto<input name="website" tabindex="-1" autocomplete="off"></label>
-  <label class="check"><input type="checkbox" name="consent" required><span>Ho almeno 18 anni e ho letto l’<a href="/privacy/" target="_blank">informativa privacy</a>. Userete la mia email solo per invitarmi su Offdate.</span></label>
-  <button type="submit">Tienimi un posto</button>
-  <div class="msg" role="status" aria-live="polite"></div>
-</form>
 </div>
-<div class="done" id="join-done" hidden>
-  <img src="/icon.png" alt="">
-  <h2>Ci sei! 🧡</h2>
-  <p>Ti scriviamo appena è il tuo turno. Intanto seguici su <a href="https://www.instagram.com/offdate.it/">Instagram</a>.</p>
-</div>
+
+<section id="come-funziona">
+  <div class="block peach"><div class="in">
+    <p class="kicker">Come funziona</p>
+    <h2 class="h2">Dal like <em>al tavolo.</em></h2>
+    <p class="sub">Quattro passaggi, nessuna chat da portare avanti.</p>
+  </div>
+  <div class="slides" id="slides">
+    <article class="slide"><div class="vis"><div class="pcard"><img src="/img/sara.jpg" alt=""><span class="ex">Profilo di esempio</span><b>Sara, 29</b></div><span class="clock">⏰ 14:00</span></div>
+      <div class="txt"><span class="n">1 · Ogni giorno</span><h3>10 persone scelte <em>per te</em></h3><p>Alle 14:00 arriva la tua selezione: foto, interessi e risposte. Niente scroll infinito.</p></div></article>
+    <article class="slide"><div class="vis"><div class="duo"><img class="a" src="/img/luca.jpg" alt=""><img class="ic" src="/icon.png" alt=""><img class="a" src="/img/sara.jpg" alt=""></div></div>
+      <div class="txt"><span class="n">2 · Like reciproco</span><h3>Vi piacete? <em>È un match.</em></h3><p>Se il like è reciproco, niente messaggi da scambiarsi: si passa subito alla serata.</p></div></article>
+    <article class="slide"><div class="vis"><div class="days"><div class="day"><small>Gio</small><b>19:30</b></div><div class="day sel"><small>Ven</small><b>19:30</b></div><div class="day"><small>Sab</small><b>20:00</b></div></div></div>
+      <div class="txt"><span class="n">3 · La serata</span><h3>Scegliete <em>la sera</em></h3><p>Proponi le sere in cui sei libero, l’altra persona ne sceglie una. Fine dell’organizzazione.</p></div></article>
+    <article class="slide"><div class="vis"><div class="mini">
+  <div class="tk-top"><img src="/img/locale.jpg" alt=""><div><span class="lock"><svg width="16" height="16" viewBox="0 0 24 24" fill="#3B2230"><path d="M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V8a3 3 0 0 0-6 0z"/></svg></span><b>Il locale si svela</b><span>24 ore prima</span></div></div>
+  <div class="tk-bot"><div><p class="tk-k">Il vostro appuntamento</p><p class="tk-d">Venerdì<br>ore <i>19:30</i></p></div><span class="ok">CONFERMATO ✓</span></div>
+</div></div>
+      <div class="txt"><span class="n">4 · Il locale</span><h3>Il tavolo lo prenotiamo <em>noi</em></h3><p>In un locale partner comodo per tutti e due, svelato 24 ore prima. Voi confermate e vi presentate.</p></div></article>
+  </div>
+  <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i></div>
+  <p class="small" style="text-align:center;margin-top:14px">Le persone nelle immagini sono profili di esempio.</p>
+  </div>
 </section>
+
+<section id="chat">
+  <div class="block plum"><div class="in split">
+    <div>
+      <p class="kicker" style="color:#F3A58E">E la chat?</p>
+      <h2 class="h2">Niente chat infinite. <em>Solo il necessario.</em></h2>
+      <p class="muted" style="font-size:18px">Su Offdate non si scrive per settimane sperando che prima o poi si esca. Ci si conosce dal vivo.</p>
+      <div class="facts">
+        <div class="fact"><span>⏱</span><p>La chat si apre solo <b>2 ore prima</b> dell’appuntamento, per gli ultimi dettagli.</p></div>
+        <div class="fact"><span>🔒</span><p>Dopo l’incontro si chiude. Il tuo numero resta privato.</p></div>
+        <div class="fact"><span>💛</span><p>Volete rivedervi? Se lo volete <b>tutti e due</b>, vi mostriamo i numeri.</p></div>
+      </div>
+    </div>
+    <div class="chatbox" aria-hidden="true">
+      <div class="cd">⏱ Chat aperta · ci vediamo alle 19:30</div>
+      <div class="bub you">Sono quasi arrivata 🙂</div>
+      <div class="bub me">Perfetto, tavolo vicino alla finestra!</div>
+      <div class="bub you">Ti riconosco dalla giacca blu?</div>
+      <p class="note">La chat si chiude dopo l’appuntamento</p>
+    </div>
+  </div></div>
+</section>
+
+<section id="sicurezza">
+  <p class="kicker">Sicurezza</p>
+  <h2 class="h2">Pensata per stare <em>tranquilli.</em></h2>
+  <p class="sub">Prima, durante e dopo la serata.</p>
+  <div class="safe">
+    <div class="scard"><div class="ic">🤳</div><h3>Profili verificati con un selfie</h3><p>Chi si verifica mostra la spunta: un controllo automatico confronta il selfie con la prima foto.</p></div>
+    <div class="scard"><div class="ic">📍</div><h3>Solo locali pubblici</h3><p>Il primo appuntamento è sempre in un locale partner, mai a casa di qualcuno.</p></div>
+    <div class="scard"><div class="ic">📵</div><h3>Il numero solo se vuoi</h3><p>Resta privato. Lo vede l’altra persona solo se volete rivedervi tutti e due.</p></div>
+    <div class="scard"><div class="ic">🔞</div><h3>Solo maggiorenni</h3><p>Offdate è per chi ha almeno 18 anni, con nome vero e un solo account.</p></div>
+    <div class="scard"><div class="ic">🚩</div><h3>Segnala e blocca</h3><p>Chi si comporta male si segnala dall’app: valutiamo ogni segnalazione.</p></div>
+    <div class="scard"><div class="ic">⏰</div><h3>Niente buche</h3><p>Entrambi confermate la presenza. Chi annulla all’ultimo riceve una penalità.</p></div>
+  </div>
+</section>
+
+<section id="locali">
+  <div class="block apricot"><div class="in venue">
+    <div>
+      <p class="kicker" style="color:#fff">Per i locali</p>
+      <h2 class="h2">Hai un locale <em>a Milano?</em></h2>
+      <p style="font-size:18px">Diventa locale partner: ti portiamo nuove coppie al tavolo, già confermate.</p>
+      <ul><li>Gratis per il locale</li><li>Tavoli per due già confermati</li><li>Nuovi clienti, senza pubblicità</li></ul>
+      <a class="btn big" href="mailto:info@offdate.it?subject=Locale%20partner%20Offdate">Scrivici</a>
+    </div>
+    <div><div class="mini">
+  <div class="tk-top"><img src="/img/locale.jpg" alt=""><div><span class="lock"><svg width="16" height="16" viewBox="0 0 24 24" fill="#3B2230"><path d="M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V8a3 3 0 0 0-6 0z"/></svg></span><b>Il locale si svela</b><span>24 ore prima</span></div></div>
+  <div class="tk-bot"><div><p class="tk-k">Il vostro appuntamento</p><p class="tk-d">Venerdì<br>ore <i>19:30</i></p></div><span class="ok">CONFERMATO ✓</span></div>
+</div></div>
+  </div></div>
+</section>
+
+<section id="domande" class="narrow" style="margin:0 auto">
+  <p class="kicker">Domande</p>
+  <h2 class="h2">Le risposte <em>in breve.</em></h2>
+  <details open><summary>Cos’è Offdate?</summary><p>Un’app di incontri senza chat infinite. Ogni giorno alle 14:00 ricevi 10 persone scelte per te; se il like è reciproco scegliete una sera e noi prenotiamo il tavolo in un locale partner di Milano.</p></details>
+  <details><summary>Quanto costa?</summary><p>Niente: Offdate è gratuita. Al locale paghi solo quello che ordini, direttamente a loro, come un normale cliente.</p></details>
+  <details><summary>Quando apre?</summary><p>Stiamo per aprire a Milano, a piccoli gruppi. Chi è in lista d’attesa entra per primo: ti scriviamo noi quando tocca a te.</p></details>
+  <details><summary>Davvero non si chatta?</summary><p>Non per settimane. Una chat si apre solo 2 ore prima dell’appuntamento, per gli ultimi dettagli, e si chiude dopo l’incontro. Se poi volete rivedervi tutti e due, vi mostriamo i numeri di telefono.</p></details>
+  <details><summary>Come scegliete il locale?</summary><p>Tra i nostri locali partner, in un punto comodo per tutti e due. Ve lo sveliamo 24 ore prima e il tavolo è già prenotato.</p></details>
+  <details><summary>E se l’altra persona non si presenta?</summary><p>Prima dell’appuntamento entrambi confermate la presenza. Chi annulla all’ultimo o non conferma riceve una penalità e, la seconda volta, viene sospeso per 14 giorni.</p></details>
+  <details><summary>È sicuro?</summary><p>Ci si vede solo in locali pubblici, puoi verificare il profilo con un selfie e segnalare chi si comporta male. Il numero di telefono resta privato. Come per ogni primo appuntamento: organizza tu come arrivare e tornare e avvisa qualcuno di cui ti fidi.</p></details>
+  <details><summary>Chi può iscriversi?</summary><p>Chi ha almeno 18 anni, con il proprio nome vero e un solo account.</p></details>
+  <details><summary>Solo a Milano?</summary><p>Per ora sì: partiamo da Milano, con locali partner in zone diverse della città. Poi arriveranno altre città.</p></details>
+</section>
+
+<section id="lista">
+  <div class="join">
+    <div id="join-form">
+      <span class="pill"><span class="dot"></span>Apriamo a piccoli gruppi</span>
+      <h2 class="h2" style="margin-top:14px">Sii tra i primi <em>a Milano.</em></h2>
+      <p class="sub" style="margin:0">Gratis, ci vuole un minuto.</p>
+      <form novalidate>
+        <div class="row">
+          <label>Nome<input name="first_name" autocomplete="given-name" maxlength="40" required></label>
+          <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+        </div>
+        <div><div style="font-weight:600;font-size:15px;margin-bottom:6px">Sono</div>
+        <div class="seg">
+          <label><input type="radio" name="gender" value="donna"><span>Donna</span></label>
+          <label><input type="radio" name="gender" value="uomo"><span>Uomo</span></label>
+          <label><input type="radio" name="gender" value="altro"><span>Altro</span></label>
+        </div></div>
+        <label>Come ci hai conosciuto? <span style="font-weight:400;color:var(--muted)">(facoltativo)</span>
+          <select name="heard"><option value="">Scegli</option><option value="instagram">Instagram</option><option value="tiktok">TikTok</option><option value="amici">Da amici</option><option value="locale">In un locale</option><option value="altro">Altro</option></select></label>
+        <label class="hp" aria-hidden="true">Lascia vuoto<input name="website" tabindex="-1" autocomplete="off"></label>
+        <label class="check"><input type="checkbox" name="consent" required><span>Ho almeno 18 anni e ho letto l’<a href="/privacy/" target="_blank">informativa privacy</a>. Userete la mia email solo per invitarmi su Offdate.</span></label>
+        <button class="btn big" type="submit">Tienimi un posto</button>
+        <div class="msg" role="status" aria-live="polite"></div>
+        <p class="small" style="text-align:center;margin:0">Niente spam: ti scriviamo solo quando tocca a te.</p>
+      </form>
+    </div>
+    <div class="done" id="join-done" hidden>
+      <img src="/icon.png" alt="">
+      <h2 class="h2" style="margin-top:14px">Ci sei! <em>🧡</em></h2>
+      <p class="sub" style="margin:0 0 18px">Ti scriviamo appena è il tuo turno.</p>
+      <a class="btn" href="https://www.instagram.com/offdate.it/">Intanto seguici su Instagram</a>
+    </div>
+  </div>
+</section>
+</main>
 <script>
 (() => {
+  // pallini del carosello
+  const s = document.getElementById('slides'), dots = [...document.querySelectorAll('#dots i')];
+  s.addEventListener('scroll', () => {
+    const w = s.firstElementChild.getBoundingClientRect().width + 18;
+    const i = Math.min(dots.length - 1, Math.round(s.scrollLeft / w));
+    dots.forEach((d, k) => d.classList.toggle('on', k === i));
+  }, { passive: true });
+
+  // lista d'attesa
   const f = document.querySelector('#join-form form'), msg = f.querySelector('.msg'), btn = f.querySelector('button');
-  const ref = new URLSearchParams(location.search).get('utm_source') || (document.referrer.includes('instagram') ? 'instagram' : null);
+  const utm = new URLSearchParams(location.search).get('utm_source') || (document.referrer.includes('instagram') ? 'instagram' : '');
   const errors = { invalid_email: 'Controlla l’email.', invalid_name: 'Scrivi il tuo nome.', invalid_gender: 'Scegli una delle opzioni.', too_many_requests: 'Troppe richieste in questo momento: riprova tra un minuto.' };
   f.addEventListener('submit', async (e) => {
     e.preventDefault();
     const d = new FormData(f);
     if (d.get('website')) return;
+    const heard = d.get('heard') || '';
+    const ref = [heard, utm && utm !== heard ? 'link:' + utm : ''].filter(Boolean).join(' ').slice(0, 40) || null;
     const body = { p_email: d.get('email'), p_first_name: d.get('first_name'), p_gender: d.get('gender'), p_referrer: ref };
     if (!String(body.p_first_name || '').trim()) return (msg.textContent = errors.invalid_name);
     if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(String(body.p_email || '').trim())) return (msg.textContent = errors.invalid_email);
@@ -136,6 +391,16 @@
   });
 })();
 </script>
-<p>Hai un locale a Milano e vuoi diventare partner? Scrivici a <a href="mailto:info@offdate.it">info@offdate.it</a>.</p>
-<footer><span>© 2026 Offdate · Milano</span><a href="/privacy/">Informativa privacy</a><a href="/termini/">Termini di servizio</a><a href="mailto:info@offdate.it">info@offdate.it</a></footer>
-</div></body></html>
+<footer><div class="wrap">
+  <div class="fbrand"><img src="/icon.png" alt=""><span>Off<i>date</i></span></div>
+  <p class="tag">Spegni il telefono, vai all’appuntamento.</p>
+  <a class="btn" href="/#lista">Entra in lista d’attesa</a>
+  <div class="cols">
+    <div><b>Offdate</b><a href="/#come-funziona">Come funziona</a><a href="/#chat">Perché niente chat</a><a href="/#sicurezza">Sicurezza</a><a href="/#domande">Domande</a></div>
+    <div><b>Per i locali</b><a href="/#locali">Diventa locale partner</a><a href="mailto:info@offdate.it?subject=Locale%20partner%20Offdate">Scrivici</a></div>
+    <div><b>Privacy</b><a href="/privacy/">Informativa privacy</a><a href="/termini/">Termini di servizio</a></div>
+    <div><b>Contatti</b><a href="mailto:info@offdate.it">info@offdate.it</a><a href="https://www.instagram.com/offdate.it/">Instagram</a></div>
+  </div>
+  <div class="legal"><span>© 2026 Offdate · Milano</span><a href="/privacy/" style="color:inherit">Privacy</a><a href="/termini/" style="color:inherit">Termini</a></div>
+</div></footer>
+</body></html>
