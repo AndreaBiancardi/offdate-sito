@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Termini di servizio · Offdate</title>
+<meta name="description" content="Offdate: meno chat, più serate vere. Like reciproco, scegliete la sera e il tavolo lo prenotiamo noi in un locale di Milano.">
+<meta property="og:title" content="Offdate · Meno chat, più serate vere">
+<meta property="og:description" content="Partiamo da Milano. Entra in lista d'attesa.">
+<meta property="og:image" content="https://offdate.it/og.png">
+<meta name="theme-color" content="#FFFCFA">
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<style>
+  @font-face { font-family:'DM Serif Display'; src:url(/fonts/DMSerifDisplay-Regular.ttf) format('truetype'); font-display:swap; }
+  @font-face { font-family:'DM Serif Display'; font-style:italic; src:url(/fonts/DMSerifDisplay-Italic.ttf) format('truetype'); font-display:swap; }
+  @font-face { font-family:'DM Sans'; font-weight:400; src:url(/fonts/DMSans-Regular.ttf) format('truetype'); font-display:swap; }
+  @font-face { font-family:'DM Sans'; font-weight:600; src:url(/fonts/DMSans-SemiBold.ttf) format('truetype'); font-display:swap; }
+  @font-face { font-family:'DM Sans'; font-weight:700; src:url(/fonts/DMSans-Bold.ttf) format('truetype'); font-display:swap; }
+  :root { --bg:#FFFCFA; --text:#3B2230; --muted:#86626D; --primary:#E7795E; --accent:#C2553B; --soft:#FDE3D7; --card:#fff; --border:#F0D9CB; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.6 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif; }
+  .wrap { max-width:760px; margin:0 auto; padding:24px 20px 64px; }
+  header { display:flex; align-items:center; gap:12px; }
+  header a.brand { color:inherit; text-decoration:none; display:flex; align-items:center; gap:10px; font:26px/1 'DM Serif Display', serif; }
+  header a.brand i { color:var(--primary); }
+  header img { width:40px; height:40px; border-radius:11px; }
+  nav { margin-left:auto; display:flex; gap:16px; font-size:15px; }
+  nav a { color:var(--muted); text-decoration:none; }
+  h1, h2 { font-family:'DM Serif Display', serif; font-weight:400; }
+  h1 { font-size:clamp(40px, 9vw, 64px); line-height:1.04; margin:56px 0 18px; letter-spacing:-.5px; }
+  h1 em, h2 em { color:var(--primary); }
+  h2 { font-size:26px; line-height:1.2; margin:32px 0 8px; }
+  .kicker { color:var(--accent); font-weight:700; letter-spacing:2.5px; text-transform:uppercase; font-size:13px; margin-top:48px; }
+  .kicker + h1 { margin-top:12px; }
+  .lead { font-size:20px; color:var(--muted); max-width:580px; }
+  .steps { display:grid; gap:14px; margin:40px 0; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:22px; padding:20px 22px; }
+  .card b { color:var(--accent); }
+  .pills { display:flex; flex-wrap:wrap; gap:10px; margin:8px 0 0; padding:0; list-style:none; }
+  .pills li { background:var(--soft); color:var(--accent); border-radius:999px; padding:7px 14px; font-weight:600; font-size:15px; margin:0; }
+  a { color:var(--accent); }
+  ul { padding-left:22px; } li { margin:4px 0; } p { margin:6px 0; }
+  .join { background:var(--card); border:1px solid var(--border); border-radius:26px; padding:26px 22px; margin:36px 0; box-shadow:0 18px 40px rgba(59,34,48,.07); }
+  .join h2 { margin-top:0; }
+  .join form { display:grid; gap:14px; margin-top:16px; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:520px) { .row { grid-template-columns:1fr; } }
+  label { display:grid; gap:6px; font-weight:600; font-size:15px; }
+  input, select { font:inherit; color:var(--text); background:var(--bg); border:1.5px solid var(--border); border-radius:14px; padding:12px 14px; width:100%; }
+  input:focus, select:focus { outline:none; border-color:var(--primary); }
+  .seg { display:flex; gap:8px; flex-wrap:wrap; }
+  .seg label { display:block; flex:1; min-width:80px; }
+  .seg input { position:absolute; opacity:0; width:1px; height:1px; }
+  .seg span { display:block; text-align:center; border:1.5px solid var(--border); border-radius:14px; padding:11px 10px; font-weight:600; cursor:pointer; background:var(--bg); }
+  .seg input:checked + span { background:var(--soft); border-color:var(--primary); color:var(--accent); }
+  .seg input:focus-visible + span { outline:2px solid var(--primary); outline-offset:2px; }
+  .check { display:flex; gap:10px; align-items:flex-start; font-weight:400; font-size:15px; color:var(--muted); }
+  .check input { width:20px; height:20px; margin-top:2px; flex:none; accent-color:var(--primary); }
+  .hp { position:absolute; left:-9999px; }
+  button { font:inherit; font-weight:700; font-size:18px; color:#fff; border:0; border-radius:999px; padding:15px 22px; cursor:pointer; background:linear-gradient(135deg,#F6A17F,#DE5B67); }
+  .cta { display:inline-block; text-decoration:none; font-weight:700; font-size:18px; color:#fff; border-radius:999px; padding:14px 24px; background:linear-gradient(135deg,#F6A17F,#DE5B67); }
+  button:disabled { opacity:.6; cursor:default; }
+  .msg { font-size:15px; color:var(--accent); min-height:1px; }
+  .done { text-align:center; padding:10px 0; }
+  .done img { width:72px; height:72px; border-radius:18px; }
+  footer { margin-top:56px; color:var(--muted); font-size:14px; display:flex; flex-wrap:wrap; gap:16px; }
+  footer a { color:var(--muted); }
+</style>
+
+</head>
+<body><div class="wrap">
+<header><a class="brand" href="/"><img src="/icon.png" alt=""><span>Off<i>date</i></span></a>
+<nav><a href="/privacy/">Privacy</a><a href="/termini/">Termini</a></nav></header>
+<h1>Termini di servizio</h1><p class="lead">Le regole per usare Offdate.</p>
+<h2>Cos’è Offdate</h2>
+<p>Offdate è un servizio per conoscere persone a Milano senza chat infinite: se il like è reciproco scegliete un orario e noi prenotiamo un tavolo in un locale partner. Una chat si apre solo 2 ore prima dell’appuntamento, per gli ultimi dettagli, e si chiude dopo l’incontro. Il servizio è fornito da Andrea Biancardi, Milano ("noi"). Il servizio è gratuito: non ti chiediamo nessun pagamento.</p>
+<h2>Chi può usarlo</h2>
+<p>Devi avere almeno 18 anni, usare dati veri e il tuo nome reale, e avere un solo account. Le foto devono ritrarre te. Puoi verificare il profilo con un selfie (facoltativo): i profili verificati mostrano una spunta.</p>
+<h2>Come ci si comporta</h2>
+<ul><li>Rispetta le altre persone, prima, durante e dopo l’appuntamento.</li>
+<li>Niente contenuti offensivi, sessualmente espliciti, discriminatori o che violino diritti altrui.</li>
+<li>Niente scopi commerciali, spam o raccolta di dati di altri utenti.</li>
+<li>Se qualcuno si comporta male, segnalalo dall’app: valutiamo ogni segnalazione e possiamo sospendere o eliminare gli account.</li></ul>
+<h2>Appuntamenti, conferme e penalità</h2>
+<ul><li>Quando confermi una serata ti impegni a presentarti.</li>
+<li>Il locale viene svelato 24 ore prima; entrambi dovete confermare la presenza entro 4 ore prima, altrimenti l’appuntamento viene annullato.</li>
+<li>Se annulli un appuntamento già fissato o non confermi la presenza ricevi una penalità; al secondo annullamento l’account viene sospeso per 14 giorni.</li>
+<li>Dopo l’appuntamento puoi lasciare una valutazione privata. Se entrambi volete rivedervi vi mostriamo i numeri di telefono.</li></ul>
+<h2>I locali partner</h2>
+<p>I locali sono attività indipendenti: rispondono loro del servizio offerto al tavolo (cibo, bevande, sicurezza del locale). Offdate prenota il tavolo; quello che ordinate lo pagate direttamente al locale, come normali clienti.</p>
+<h2>Costi</h2>
+<ul><li>Offdate è gratuita: non paghi nulla per usare l’app né per gli appuntamenti organizzati.</li>
+<li>Al locale paghi solo quello che ordini, direttamente a loro.</li>
+<li>Se in futuro introdurremo dei servizi a pagamento te lo diremo prima nell’app, con prezzo e condizioni chiari, e niente ti verrà addebitato senza la tua conferma.</li></ul>
+<h2>Sicurezza</h2>
+<p>Offdate non effettua controlli sui precedenti delle persone. Incontratevi sempre nel locale indicato, organizza tu come arrivare e tornare, e avvisa qualcuno di cui ti fidi. In caso di pericolo chiama il 112.</p>
+<h2>Responsabilità</h2>
+<p>Facciamo il possibile perché il servizio funzioni, ma non possiamo garantire che sia sempre disponibile o che ogni appuntamento vada come speri. Non siamo responsabili del comportamento degli utenti o dei locali, nei limiti consentiti dalla legge. Restano salvi i diritti che ti riconosce il Codice del Consumo.</p>
+<h2>Sospensione e cancellazione</h2>
+<p>Puoi eliminare il tuo account in qualsiasi momento dal Profilo. Possiamo sospendere o chiudere gli account che violano questi termini.</p>
+<h2>Modifiche e legge applicabile</h2>
+<p>Possiamo aggiornare questi termini: ti avviseremo nell’app. Si applica la legge italiana; per i consumatori è competente il foro del luogo di residenza. Contatti: <a href="mailto:info@offdate.it">info@offdate.it</a>. Ultimo aggiornamento: 21 dicembre 2026.</p>
+<p style="color:var(--muted);font-size:14px;margin-top:32px">Ultimo aggiornamento: 21 dicembre 2026</p>
+<footer><span>© 2026 Offdate · Milano</span><a href="/privacy/">Informativa privacy</a><a href="/termini/">Termini di servizio</a><a href="mailto:info@offdate.it">info@offdate.it</a></footer>
+</div></body></html>

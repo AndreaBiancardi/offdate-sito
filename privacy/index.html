@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informativa privacy · Offdate</title>
+<meta name="description" content="Offdate: meno chat, più serate vere. Like reciproco, scegliete la sera e il tavolo lo prenotiamo noi in un locale di Milano.">
+<meta property="og:title" content="Offdate · Meno chat, più serate vere">
+<meta property="og:description" content="Partiamo da Milano. Entra in lista d'attesa.">
+<meta property="og:image" content="https://offdate.it/og.png">
+<meta name="theme-color" content="#FFFCFA">
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<style>
+  @font-face { font-family:'DM Serif Display'; src:url(/fonts/DMSerifDisplay-Regular.ttf) format('truetype'); font-display:swap; }
+  @font-face { font-family:'DM Serif Display'; font-style:italic; src:url(/fonts/DMSerifDisplay-Italic.ttf) format('truetype'); font-display:swap; }
+  @font-face { font-family:'DM Sans'; font-weight:400; src:url(/fonts/DMSans-Regular.ttf) format('truetype'); font-display:swap; }
+  @font-face { font-family:'DM Sans'; font-weight:600; src:url(/fonts/DMSans-SemiBold.ttf) format('truetype'); font-display:swap; }
+  @font-face { font-family:'DM Sans'; font-weight:700; src:url(/fonts/DMSans-Bold.ttf) format('truetype'); font-display:swap; }
+  :root { --bg:#FFFCFA; --text:#3B2230; --muted:#86626D; --primary:#E7795E; --accent:#C2553B; --soft:#FDE3D7; --card:#fff; --border:#F0D9CB; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.6 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif; }
+  .wrap { max-width:760px; margin:0 auto; padding:24px 20px 64px; }
+  header { display:flex; align-items:center; gap:12px; }
+  header a.brand { color:inherit; text-decoration:none; display:flex; align-items:center; gap:10px; font:26px/1 'DM Serif Display', serif; }
+  header a.brand i { color:var(--primary); }
+  header img { width:40px; height:40px; border-radius:11px; }
+  nav { margin-left:auto; display:flex; gap:16px; font-size:15px; }
+  nav a { color:var(--muted); text-decoration:none; }
+  h1, h2 { font-family:'DM Serif Display', serif; font-weight:400; }
+  h1 { font-size:clamp(40px, 9vw, 64px); line-height:1.04; margin:56px 0 18px; letter-spacing:-.5px; }
+  h1 em, h2 em { color:var(--primary); }
+  h2 { font-size:26px; line-height:1.2; margin:32px 0 8px; }
+  .kicker { color:var(--accent); font-weight:700; letter-spacing:2.5px; text-transform:uppercase; font-size:13px; margin-top:48px; }
+  .kicker + h1 { margin-top:12px; }
+  .lead { font-size:20px; color:var(--muted); max-width:580px; }
+  .steps { display:grid; gap:14px; margin:40px 0; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:22px; padding:20px 22px; }
+  .card b { color:var(--accent); }
+  .pills { display:flex; flex-wrap:wrap; gap:10px; margin:8px 0 0; padding:0; list-style:none; }
+  .pills li { background:var(--soft); color:var(--accent); border-radius:999px; padding:7px 14px; font-weight:600; font-size:15px; margin:0; }
+  a { color:var(--accent); }
+  ul { padding-left:22px; } li { margin:4px 0; } p { margin:6px 0; }
+  .join { background:var(--card); border:1px solid var(--border); border-radius:26px; padding:26px 22px; margin:36px 0; box-shadow:0 18px 40px rgba(59,34,48,.07); }
+  .join h2 { margin-top:0; }
+  .join form { display:grid; gap:14px; margin-top:16px; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:520px) { .row { grid-template-columns:1fr; } }
+  label { display:grid; gap:6px; font-weight:600; font-size:15px; }
+  input, select { font:inherit; color:var(--text); background:var(--bg); border:1.5px solid var(--border); border-radius:14px; padding:12px 14px; width:100%; }
+  input:focus, select:focus { outline:none; border-color:var(--primary); }
+  .seg { display:flex; gap:8px; flex-wrap:wrap; }
+  .seg label { display:block; flex:1; min-width:80px; }
+  .seg input { position:absolute; opacity:0; width:1px; height:1px; }
+  .seg span { display:block; text-align:center; border:1.5px solid var(--border); border-radius:14px; padding:11px 10px; font-weight:600; cursor:pointer; background:var(--bg); }
+  .seg input:checked + span { background:var(--soft); border-color:var(--primary); color:var(--accent); }
+  .seg input:focus-visible + span { outline:2px solid var(--primary); outline-offset:2px; }
+  .check { display:flex; gap:10px; align-items:flex-start; font-weight:400; font-size:15px; color:var(--muted); }
+  .check input { width:20px; height:20px; margin-top:2px; flex:none; accent-color:var(--primary); }
+  .hp { position:absolute; left:-9999px; }
+  button { font:inherit; font-weight:700; font-size:18px; color:#fff; border:0; border-radius:999px; padding:15px 22px; cursor:pointer; background:linear-gradient(135deg,#F6A17F,#DE5B67); }
+  .cta { display:inline-block; text-decoration:none; font-weight:700; font-size:18px; color:#fff; border-radius:999px; padding:14px 24px; background:linear-gradient(135deg,#F6A17F,#DE5B67); }
+  button:disabled { opacity:.6; cursor:default; }
+  .msg { font-size:15px; color:var(--accent); min-height:1px; }
+  .done { text-align:center; padding:10px 0; }
+  .done img { width:72px; height:72px; border-radius:18px; }
+  footer { margin-top:56px; color:var(--muted); font-size:14px; display:flex; flex-wrap:wrap; gap:16px; }
+  footer a { color:var(--muted); }
+</style>
+
+</head>
+<body><div class="wrap">
+<header><a class="brand" href="/"><img src="/icon.png" alt=""><span>Off<i>date</i></span></a>
+<nav><a href="/privacy/">Privacy</a><a href="/termini/">Termini</a></nav></header>
+<h1>Informativa privacy</h1><p class="lead">Come trattiamo i tuoi dati personali, in parole semplici.</p>
+<h2>Chi tratta i tuoi dati</h2>
+<p>Titolare del trattamento: Andrea Biancardi, Milano (Italia). Per qualsiasi domanda sulla privacy scrivi a <a href="mailto:info@offdate.it">info@offdate.it</a>.</p>
+<h2>Quali dati raccogliamo</h2>
+<ul><li>Dati di accesso: email, password (cifrata) oppure l’identificativo del tuo account Google.</li>
+<li>Profilo: nome, data di nascita, genere, chi ti interessa conoscere e fascia d’età, zona di Milano, foto, biografia, lavoro, studi, altezza, abitudini, interessi e risposte alle domande.</li>
+<li>Numero di telefono (facoltativo): resta privato e viene mostrato solo se entrambi volete rivedervi dopo un appuntamento.</li>
+<li>Selfie di verifica (facoltativo): serve a controllare che tu sia una persona reale e che il viso corrisponda alla tua prima foto. Il controllo è automatico; nei casi dubbi lo guarda una persona del nostro team.</li>
+<li>Attività nell’app: like, match, orari proposti, appuntamenti, messaggi della chat dell’appuntamento, conferme di presenza, check-in, annullamenti, valutazioni private dopo l’appuntamento, segnalazioni e blocchi.</li>
+<li>Dati tecnici: il codice per inviarti le notifiche sul telefono.</li>
+<li>Locali partner: per i locali che si registrano raccogliamo i dati del locale e il nome, il telefono e l’email della persona di riferimento, per gestire la collaborazione e le prenotazioni.</li>
+<li>Lista d’attesa (sito offdate.it): nome, email, genere e, se c’è, da dove arrivi (ad esempio Instagram).</li></ul>
+<h2>Dati particolari</h2>
+<ul><li>Le tue preferenze (chi ti interessa conoscere) possono rivelare il tuo orientamento sessuale. Le trattiamo solo con il tuo consenso esplicito, raccolto alla creazione del profilo, e solo per proporti persone compatibili. Non le mostriamo agli altri utenti. Puoi revocare il consenso eliminando il tuo account.</li>
+<li>Verifica del profilo (dati biometrici): se scegli di verificarti, il tuo selfie viene confrontato in modo automatico con la tua prima foto e analizzato per capire se è stato scattato dal vivo. Lo facciamo solo con il tuo consenso esplicito, che dai con l’apposita casella prima del selfie. Il controllo è svolto da Didit (fornitore che agisce per nostro conto) senza conservare le immagini. Puoi non verificarti: l’app funziona lo stesso.</li></ul>
+<h2>Perché li usiamo (e su quale base)</h2>
+<ul><li>Far funzionare il servizio: mostrarti persone compatibili, organizzare gli appuntamenti con i locali partner, inviarti notifiche (esecuzione del contratto).</li>
+<li>Sicurezza della community: verifica dei profili, gestione di segnalazioni, blocchi e penalità per chi non si presenta (legittimo interesse).</li>
+<li>Migliorare il servizio con statistiche aggregate, ad esempio quanti appuntamenti vanno bene (legittimo interesse).</li>
+<li>Lista d’attesa: invitarti su Offdate quando apriamo e decidere in che ordine invitare le persone, mantenendo un buon equilibrio tra chi si iscrive (consenso, che dai con la casella del modulo). Ti scriviamo solo per questo.</li>
+<li>Obblighi di legge, ad esempio richieste delle autorità (obbligo legale).</li></ul>
+<p>Non vendiamo i tuoi dati e non li usiamo per pubblicità.</p>
+<h2>Chi può vedere i tuoi dati</h2>
+<ul><li>Gli altri utenti vedono il tuo profilo pubblico (nome, età, foto, zona e le informazioni che scegli di inserire), la spunta di verifica e il badge degli appuntamenti positivi. Non vedono email, data di nascita esatta, telefono (salvo quanto detto sopra), selfie di verifica né le valutazioni.</li>
+<li>Il locale partner riceve solo la richiesta del tavolo (giorno, ora) e i nomi di battesimo delle due persone.</li>
+<li>Fornitori tecnici che trattano i dati per nostro conto: Supabase (database e archiviazione, server nell’Unione Europea, in Irlanda), Didit (controllo automatico del selfie di verifica), Expo e Google Firebase (invio delle notifiche), Google (se accedi con Google e per la ricerca dei locali su Google Maps), Netlify (pubblicazione del sito offdate.it).</li></ul>
+<p>Alcuni fornitori possono trasferire dati fuori dall’UE: in quel caso il trasferimento è coperto dalle garanzie previste dal GDPR (es. clausole contrattuali standard).</p>
+<h2>Per quanto tempo li conserviamo</h2>
+<ul><li>Finché il tuo account è attivo.</li>
+<li>Lista d’attesa: fino a quando ti invitiamo nell’app e al massimo 12 mesi dall’iscrizione, poi li cancelliamo. Puoi farti togliere prima scrivendo a <a href="mailto:info@offdate.it">info@offdate.it</a>.</li>
+<li>Se elimini l’account (Profilo → Elimina account) cancelliamo subito profilo, foto e dati collegati. Restano solo dati anonimi o contabili quando la legge lo richiede.</li>
+<li>Il selfie di verifica viene cancellato appena arriva l’esito del controllo automatico. Se serve un controllo del nostro team, lo conserviamo al massimo 30 giorni dopo l’esito e poi lo cancelliamo.</li>
+<li>I messaggi della chat dell’appuntamento non sono più visibili dopo l’incontro; li conserviamo 30 giorni solo per gestire eventuali segnalazioni, poi vengono cancellati.</li></ul>
+<h2>I tuoi diritti</h2>
+<p>Puoi chiedere in ogni momento di accedere ai tuoi dati, correggerli, cancellarli, limitarne l’uso, opporti al trattamento, riceverne una copia (portabilità) e revocare il consenso. Scrivi a <a href="mailto:info@offdate.it">info@offdate.it</a>. Hai anche diritto di presentare reclamo al Garante per la protezione dei dati personali (www.garanteprivacy.it).</p>
+<h2>Minori</h2>
+<p>Offdate è riservata a chi ha almeno 18 anni. Se scopriamo un account di un minore lo eliminiamo.</p>
+<h2>Modifiche</h2>
+<p>Se cambiamo questa informativa ti avviseremo nell’app. Ultimo aggiornamento: 21 dicembre 2026.</p>
+<p style="color:var(--muted);font-size:14px;margin-top:32px">Ultimo aggiornamento: 21 dicembre 2026</p>
+<footer><span>© 2026 Offdate · Milano</span><a href="/privacy/">Informativa privacy</a><a href="/termini/">Termini di servizio</a><a href="mailto:info@offdate.it">info@offdate.it</a></footer>
+</div></body></html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offdate · Meno chat, più serate vere · Milano</title>
+<meta name="description" content="Offdate: meno chat, più serate vere. Like reciproco, scegliete la sera e il tavolo lo prenotiamo noi in un locale di Milano.">
+<meta property="og:title" content="Offdate · Meno chat, più serate vere">
+<meta property="og:description" content="Partiamo da Milano. Entra in lista d'attesa.">
+<meta property="og:image" content="https://offdate.it/og.png">
+<meta name="theme-color" content="#FFFCFA">
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<style>
+  @font-face { font-family:'DM Serif Display'; src:url(/fonts/DMSerifDisplay-Regular.ttf) format('truetype'); font-display:swap; }
+  @font-face { font-family:'DM Serif Display'; font-style:italic; src:url(/fonts/DMSerifDisplay-Italic.ttf) format('truetype'); font-display:swap; }
+  @font-face { font-family:'DM Sans'; font-weight:400; src:url(/fonts/DMSans-Regular.ttf) format('truetype'); font-display:swap; }
+  @font-face { font-family:'DM Sans'; font-weight:600; src:url(/fonts/DMSans-SemiBold.ttf) format('truetype'); font-display:swap; }
+  @font-face { font-family:'DM Sans'; font-weight:700; src:url(/fonts/DMSans-Bold.ttf) format('truetype'); font-display:swap; }
+  :root { --bg:#FFFCFA; --text:#3B2230; --muted:#86626D; --primary:#E7795E; --accent:#C2553B; --soft:#FDE3D7; --card:#fff; --border:#F0D9CB; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.6 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif; }
+  .wrap { max-width:760px; margin:0 auto; padding:24px 20px 64px; }
+  header { display:flex; align-items:center; gap:12px; }
+  header a.brand { color:inherit; text-decoration:none; display:flex; align-items:center; gap:10px; font:26px/1 'DM Serif Display', serif; }
+  header a.brand i { color:var(--primary); }
+  header img { width:40px; height:40px; border-radius:11px; }
+  nav { margin-left:auto; display:flex; gap:16px; font-size:15px; }
+  nav a { color:var(--muted); text-decoration:none; }
+  h1, h2 { font-family:'DM Serif Display', serif; font-weight:400; }
+  h1 { font-size:clamp(40px, 9vw, 64px); line-height:1.04; margin:56px 0 18px; letter-spacing:-.5px; }
+  h1 em, h2 em { color:var(--primary); }
+  h2 { font-size:26px; line-height:1.2; margin:32px 0 8px; }
+  .kicker { color:var(--accent); font-weight:700; letter-spacing:2.5px; text-transform:uppercase; font-size:13px; margin-top:48px; }
+  .kicker + h1 { margin-top:12px; }
+  .lead { font-size:20px; color:var(--muted); max-width:580px; }
+  .steps { display:grid; gap:14px; margin:40px 0; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:22px; padding:20px 22px; }
+  .card b { color:var(--accent); }
+  .pills { display:flex; flex-wrap:wrap; gap:10px; margin:8px 0 0; padding:0; list-style:none; }
+  .pills li { background:var(--soft); color:var(--accent); border-radius:999px; padding:7px 14px; font-weight:600; font-size:15px; margin:0; }
+  a { color:var(--accent); }
+  ul { padding-left:22px; } li { margin:4px 0; } p { margin:6px 0; }
+  .join { background:var(--card); border:1px solid var(--border); border-radius:26px; padding:26px 22px; margin:36px 0; box-shadow:0 18px 40px rgba(59,34,48,.07); }
+  .join h2 { margin-top:0; }
+  .join form { display:grid; gap:14px; margin-top:16px; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:520px) { .row { grid-template-columns:1fr; } }
+  label { display:grid; gap:6px; font-weight:600; font-size:15px; }
+  input, select { font:inherit; color:var(--text); background:var(--bg); border:1.5px solid var(--border); border-radius:14px; padding:12px 14px; width:100%; }
+  input:focus, select:focus { outline:none; border-color:var(--primary); }
+  .seg { display:flex; gap:8px; flex-wrap:wrap; }
+  .seg label { display:block; flex:1; min-width:80px; }
+  .seg input { position:absolute; opacity:0; width:1px; height:1px; }
+  .seg span { display:block; text-align:center; border:1.5px solid var(--border); border-radius:14px; padding:11px 10px; font-weight:600; cursor:pointer; background:var(--bg); }
+  .seg input:checked + span { background:var(--soft); border-color:var(--primary); color:var(--accent); }
+  .seg input:focus-visible + span { outline:2px solid var(--primary); outline-offset:2px; }
+  .check { display:flex; gap:10px; align-items:flex-start; font-weight:400; font-size:15px; color:var(--muted); }
+  .check input { width:20px; height:20px; margin-top:2px; flex:none; accent-color:var(--primary); }
+  .hp { position:absolute; left:-9999px; }
+  button { font:inherit; font-weight:700; font-size:18px; color:#fff; border:0; border-radius:999px; padding:15px 22px; cursor:pointer; background:linear-gradient(135deg,#F6A17F,#DE5B67); }
+  .cta { display:inline-block; text-decoration:none; font-weight:700; font-size:18px; color:#fff; border-radius:999px; padding:14px 24px; background:linear-gradient(135deg,#F6A17F,#DE5B67); }
+  button:disabled { opacity:.6; cursor:default; }
+  .msg { font-size:15px; color:var(--accent); min-height:1px; }
+  .done { text-align:center; padding:10px 0; }
+  .done img { width:72px; height:72px; border-radius:18px; }
+  footer { margin-top:56px; color:var(--muted); font-size:14px; display:flex; flex-wrap:wrap; gap:16px; }
+  footer a { color:var(--muted); }
+</style>
+
+</head>
+<body><div class="wrap">
+<header><a class="brand" href="/"><img src="/icon.png" alt=""><span>Off<i>date</i></span></a>
+<nav><a href="/privacy/">Privacy</a><a href="/termini/">Termini</a></nav></header>
+<p class="kicker">Partiamo da Milano</p>
+<h1>Meno chat.<br><em>Più serate vere.</em></h1>
+<p class="lead">Se il like è reciproco, scegliete la sera e il tavolo lo prenotiamo noi in un locale partner. Voi dovete solo presentarvi.</p>
+<p style="margin-top:24px"><a class="cta" href="#lista">Entra in lista d’attesa</a></p>
+<div class="steps">
+  <div class="card"><b>1 · Una selezione al giorno</b><br>Ogni giorno alle 14:00, pochi profili scelti per te. Niente scroll infinito.</div>
+  <div class="card"><b>2 · Match → scegliete la serata</b><br>Niente chat: proponi le sere in cui sei libero, l’altra persona ne sceglie una.</div>
+  <div class="card"><b>3 · Il tavolo lo prenotiamo noi</b><br>Il locale si svela 24 ore prima. Confermate la presenza e ci si vede lì. 🥂</div>
+</div>
+<ul class="pills"><li>Profili verificati con un selfie</li><li>Solo locali pubblici</li><li>Il numero solo se vuoi</li></ul>
+<section class="join" id="lista">
+<div id="join-form">
+<h2>Entra in <em>lista d’attesa</em></h2>
+<p>Apriamo a piccoli gruppi. Lasciaci nome ed email: ti scriviamo quando tocca a te.</p>
+<form novalidate>
+  <div class="row">
+    <label>Nome<input name="first_name" autocomplete="given-name" maxlength="40" required></label>
+    <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+  </div>
+  <div><div style="font-weight:600;font-size:15px;margin-bottom:6px">Sono</div>
+  <div class="seg">
+    <label><input type="radio" name="gender" value="donna"><span>Donna</span></label>
+    <label><input type="radio" name="gender" value="uomo"><span>Uomo</span></label>
+    <label><input type="radio" name="gender" value="altro"><span>Altro</span></label>
+  </div></div>
+  <label class="hp" aria-hidden="true">Lascia vuoto<input name="website" tabindex="-1" autocomplete="off"></label>
+  <label class="check"><input type="checkbox" name="consent" required><span>Ho almeno 18 anni e ho letto l’<a href="/privacy/" target="_blank">informativa privacy</a>. Userete la mia email solo per invitarmi su Offdate.</span></label>
+  <button type="submit">Tienimi un posto</button>
+  <div class="msg" role="status" aria-live="polite"></div>
+</form>
+</div>
+<div class="done" id="join-done" hidden>
+  <img src="/icon.png" alt="">
+  <h2>Ci sei! 🧡</h2>
+  <p>Ti scriviamo appena apriamo nella tua zona. Intanto seguici su <a href="https://www.instagram.com/offdate.it/">Instagram</a>.</p>
+</div>
+</section>
+<script>
+(() => {
+  const f = document.querySelector('#join-form form'), msg = f.querySelector('.msg'), btn = f.querySelector('button');
+  const ref = new URLSearchParams(location.search).get('utm_source') || (document.referrer.includes('instagram') ? 'instagram' : null);
+  const errors = { invalid_email: 'Controlla l’email.', invalid_name: 'Scrivi il tuo nome.', invalid_gender: 'Scegli una delle opzioni.', too_many_requests: 'Troppe richieste in questo momento: riprova tra un minuto.' };
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const d = new FormData(f);
+    if (d.get('website')) return;
+    const body = { p_email: d.get('email'), p_first_name: d.get('first_name'), p_gender: d.get('gender'), p_referrer: ref };
+    if (!String(body.p_first_name || '').trim()) return (msg.textContent = errors.invalid_name);
+    if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(String(body.p_email || '').trim())) return (msg.textContent = errors.invalid_email);
+    if (!body.p_gender) return (msg.textContent = 'Dicci se sei donna, uomo o altro.');
+    if (!d.get('consent')) return (msg.textContent = 'Spunta la casella per continuare.');
+    btn.disabled = true; msg.textContent = 'Un attimo…';
+    try {
+      const r = await fetch('https://vzfhpbvxxgoegwiomnoa.supabase.co/rest/v1/rpc/join_waitlist', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: 'sb_publishable_SVjKi5gEke4cV-V0tPZfMw_O2kuaE96' }, body: JSON.stringify(body) });
+      if (!r.ok) { const t = await r.text(); const k = Object.keys(errors).find((k) => t.includes(k)); throw new Error(k ? errors[k] : 'Qualcosa non ha funzionato. Riprova tra poco.'); }
+      document.getElementById('join-form').hidden = true;
+      document.getElementById('join-done').hidden = false;
+    } catch (err) {
+      msg.textContent = err.message || 'Qualcosa non ha funzionato. Riprova tra poco.';
+      btn.disabled = false;
+    }
+  });
+})();
+</script>
+<p>Hai un locale a Milano e vuoi diventare partner? Scrivici a <a href="mailto:info@offdate.it">info@offdate.it</a>.</p>
+<footer><span>© 2026 Offdate · Milano</span><a href="/privacy/">Informativa privacy</a><a href="/termini/">Termini di servizio</a><a href="mailto:info@offdate.it">info@offdate.it</a></footer>
+</div></body></html>
