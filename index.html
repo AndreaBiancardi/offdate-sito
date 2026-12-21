@@ -137,7 +137,7 @@
   .apricot h2 em { color:#fff; }
 
   /* passaggi a scorrimento */
-  .slides { display:flex; gap:18px; overflow-x:auto; scroll-snap-type:x mandatory; padding:6px 32px 10px; scrollbar-width:none; }
+  .slides { display:flex; gap:18px; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; touch-action:pan-x pan-y; scroll-snap-type:x mandatory; padding:6px 32px 10px; scrollbar-width:none; }
   .slides::-webkit-scrollbar { display:none; }
   @media (max-width:600px) { .slides { padding:6px 22px 10px; } }
   .slide { flex:0 0 min(330px, 80%); scroll-snap-align:center; background:var(--bg); border-radius:28px; overflow:hidden; display:flex; flex-direction:column; }
@@ -181,7 +181,7 @@
   .fact span { flex:none; width:30px; height:30px; border-radius:50%; background:rgba(255,242,234,.14); display:flex; align-items:center; justify-content:center; font-size:15px; }
 
   /* sicurezza */
-  .safe { display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 20px 12px; margin:0 -20px; scrollbar-width:none; }
+  .safe { display:flex; gap:16px; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; touch-action:pan-x pan-y; scroll-snap-type:x mandatory; padding:4px 20px 12px; margin:0 -20px; scrollbar-width:none; }
   .safe::-webkit-scrollbar { display:none; }
   .scard { flex:0 0 min(280px, 76%); scroll-snap-align:start; background:#fff; border:1px solid var(--border); border-radius:26px; padding:26px 22px; text-align:center; }
   .scard .ic { width:56px; height:56px; border-radius:50%; background:var(--soft); display:flex; align-items:center; justify-content:center; margin:0 auto 14px; font-size:26px; }
@@ -441,7 +441,7 @@
   // animazioni: elementi che entrano mentre si scorre
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduce && 'IntersectionObserver' in window) {
-    const sel = 'section .kicker, section .h2, section .sub, .block .slide, .fact, .scard, details, .venue > div, .join, .chatbox, .dots';
+    const sel = 'section .kicker, section .h2, section .sub, .slides, .fact, .safe, details, .venue > div, .join, .chatbox, .dots';
     const els = [...document.querySelectorAll(sel)];
     els.forEach((el) => {
       el.classList.add('reveal');
