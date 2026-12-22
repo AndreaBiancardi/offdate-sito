@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elimina il tuo account · Offdate</title>
+<meta name="description" content="Offdate: meno chat, più serate vere. Se vi piacete scegliete la sera e il tavolo lo prenotiamo noi in un locale partner di Milano. Entra in lista d'attesa.">
+<meta property="og:title" content="Offdate · Meno chat, più serate vere">
+<meta property="og:description" content="Partiamo da Milano. Entra in lista d'attesa.">
+<meta property="og:image" content="https://offdate.it/og.png?v=3">
+<meta property="og:url" content="https://offdate.it/">
+<meta name="theme-color" content="#FFFCFA">
+<link rel="icon" href="/icon.png?v=3">
+<link rel="apple-touch-icon" href="/icon.png?v=3">
+<style>
+  @font-face { font-family:'OffSerif'; src:url(/fonts/DMSerifDisplay-Regular.ttf) format('truetype'); font-display:swap; }
+  @font-face { font-family:'OffSerif'; font-style:italic; src:url(/fonts/DMSerifDisplay-Italic.ttf) format('truetype'); font-display:swap; }
+  @font-face { font-family:'OffSans'; font-weight:400; src:url(/fonts/DMSans-Regular.ttf) format('truetype'); font-display:swap; }
+  @font-face { font-family:'OffSans'; font-weight:600; src:url(/fonts/DMSans-SemiBold.ttf) format('truetype'); font-display:swap; }
+  @font-face { font-family:'OffSans'; font-weight:700; src:url(/fonts/DMSans-Bold.ttf) format('truetype'); font-display:swap; }
+  :root { --bg:#FFFCFA; --text:#3B2230; --muted:#86626D; --primary:#E7795E; --accent:#E7795E; --soft:#FDE3D7; --cream:#FFF2EA; --card:#fff; --border:#F0D9CB; --grad:linear-gradient(135deg,#F6A17F,#DE5B67); }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; scroll-padding-top:90px; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.6 'OffSans', -apple-system, BlinkMacSystemFont, sans-serif; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 20px; }
+  .narrow { max-width:760px; }
+  h1, h2, h3, .serif { font-family:'OffSerif', serif; font-weight:400; }
+  h1 em, h2 em, h3 em { color:var(--primary); }
+  a { color:var(--accent); }
+  p { margin:6px 0; } ul { padding-left:22px; } li { margin:4px 0; }
+
+  /* intestazione fissa */
+  .top { position:sticky; top:12px; z-index:20; margin:12px auto 0; max-width:1080px; padding:0 12px; }
+  .bar { display:flex; align-items:center; gap:12px; background:rgba(255,252,250,.86); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border:1px solid var(--border); border-radius:999px; padding:8px 8px 8px 12px; box-shadow:0 10px 30px rgba(59,34,48,.08); }
+  .brand { color:inherit; text-decoration:none; display:flex; align-items:center; gap:10px; font:26px/1 'OffSerif', serif; }
+  .brand i { color:var(--primary); }
+  .brand img { width:38px; height:38px; border-radius:10px; }
+  .bar nav { margin-left:auto; display:flex; gap:20px; font-size:15px; font-weight:600; }
+  .bar nav a { color:var(--muted); text-decoration:none; }
+  @media (max-width:760px) { .bar nav { display:none; } .bar .btn { margin-left:auto; } }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; text-decoration:none; font:700 16px/1 'OffSans', sans-serif; color:#fff; border:0; border-radius:999px; padding:13px 20px; cursor:pointer; background:var(--grad); box-shadow:0 8px 20px rgba(222,91,103,.25); white-space:nowrap; }
+  .btn.big { font-size:18px; padding:17px 28px; }
+  .btn.ghost { background:#fff; color:var(--text); border:1.5px solid var(--border); box-shadow:none; }
+  .btn:disabled { opacity:.6; cursor:default; }
+  .pill { display:inline-flex; align-items:center; gap:8px; background:var(--soft); color:var(--accent); border-radius:999px; padding:7px 14px; font-weight:700; font-size:14px; }
+  .dot { width:8px; height:8px; border-radius:50%; background:var(--primary); box-shadow:0 0 0 4px rgba(231,121,94,.2); }
+  .kicker { color:var(--accent); font-weight:700; letter-spacing:2.5px; text-transform:uppercase; font-size:13px; margin:0 0 8px; }
+
+  /* pagine semplici (privacy, termini) */
+  .doc h1 { font-size:clamp(36px, 7vw, 54px); line-height:1.08; margin:56px 0 16px; }
+  .doc h2 { font-size:25px; line-height:1.2; margin:32px 0 8px; }
+  .lead { font-size:19px; color:var(--muted); max-width:600px; }
+
+  /* piè di pagina */
+  footer { margin-top:80px; border-top:1px solid var(--border); padding:56px 0 40px; }
+  .fbrand { font:44px/1 'OffSerif', serif; display:flex; align-items:center; gap:14px; }
+  .fbrand img { width:56px; height:56px; border-radius:15px; }
+  .fbrand i { color:var(--primary); }
+  .tag { font:italic 24px/1.3 'OffSerif', serif; color:var(--muted); margin:14px 0 22px; }
+  .cols { display:grid; grid-template-columns:repeat(4, 1fr); gap:28px; margin:48px 0 32px; }
+  @media (max-width:760px) { .cols { grid-template-columns:1fr 1fr; } }
+  .cols b { display:block; margin-bottom:10px; }
+  .cols a { display:block; color:var(--muted); text-decoration:none; margin:8px 0; font-size:15px; }
+  .legal { color:var(--muted); font-size:14px; border-top:1px solid var(--border); padding-top:20px; display:flex; flex-wrap:wrap; gap:16px; }
+</style>
+
+</head>
+<body>
+<div class="top"><div class="bar">
+  <a class="brand" href="/"><img src="/icon.png?v=3" alt=""><span>off<i>date</i></span></a>
+  <nav><a href="/#come-funziona">Come funziona</a><a href="/#sicurezza">Sicurezza</a><a href="/#domande">Domande</a><a href="/#locali">Per i locali</a></nav>
+  <a class="btn" href="/#lista">Entra in lista</a>
+</div></div>
+<main class="wrap narrow doc"><h1>Elimina il tuo account</h1><p class="lead">Come cancellare il tuo account Offdate e i tuoi dati, con o senza l’app.</p>
+<h2>Dall’app (subito)</h2>
+<ul><li>Apri Offdate e vai in Profilo.</li>
+<li>In fondo alla pagina tocca “Elimina account” e conferma.</li></ul>
+<p>L’account viene cancellato subito e in modo definitivo. Se hai un appuntamento in programma viene annullato e avvisiamo l’altra persona.</p>
+<h2>Senza l’app (per email)</h2>
+<p>Se non hai più l’app, scrivi a <a href="mailto:info@offdate.it">info@offdate.it</a> con oggetto “Elimina il mio account”, dall’indirizzo email con cui ti sei iscritto. Se usi un altro indirizzo potremmo chiederti una conferma, per essere sicuri che sia tu. Cancelliamo l’account al massimo entro 30 giorni.</p>
+<h2>Cosa viene cancellato</h2>
+<ul><li>Email e dati di accesso.</li>
+<li>Profilo, foto, preferenze, numero di telefono e selfie di verifica.</li>
+<li>Like, match, appuntamenti, messaggi e valutazioni.</li></ul>
+<h2>Cosa può restare</h2>
+<p>Solo dati anonimi, che non permettono di risalire a te, e quelli che la legge ci obbliga a conservare. Trovi i dettagli nell’informativa privacy.</p>
+<h2>Lista d’attesa</h2>
+<p>Se ti sei iscritto solo alla lista d’attesa su offdate.it e vuoi essere tolto, scrivi a <a href="mailto:info@offdate.it">info@offdate.it</a> dallo stesso indirizzo.</p>
+<h2>In English</h2>
+<p>To delete your Offdate account and the associated data, open the app, go to Profilo and tap “Elimina account”. Without the app, write to <a href="mailto:info@offdate.it">info@offdate.it</a> from the email address you signed up with: we will delete your account and data within 30 days. Only anonymous data, or data we must keep by law, may be retained.</p>
+<p style="color:var(--muted);font-size:14px;margin-top:32px">Ultimo aggiornamento: 22 dicembre 2026</p></main>
+<footer><div class="wrap">
+  <div class="fbrand"><img src="/icon.png?v=3" alt=""><span>off<i>date</i></span></div>
+  <p class="tag">Spegni il telefono, vai all’appuntamento.</p>
+  <a class="btn" href="/#lista">Entra in lista d’attesa</a>
+  <div class="cols">
+    <div><b>Offdate</b><a href="/#come-funziona">Come funziona</a><a href="/#chat">Perché niente chat</a><a href="/#sicurezza">Sicurezza</a><a href="/#domande">Domande</a></div>
+    <div><b>Per i locali</b><a href="/#locali">Diventa locale partner</a><a href="mailto:info@offdate.it?subject=Locale%20partner%20Offdate">Scrivici</a></div>
+    <div><b>Privacy</b><a href="/privacy/">Informativa privacy</a><a href="/termini/">Termini di servizio</a><a href="/tutela-minori/">Tutela dei minori</a><a href="/elimina-account/">Elimina account</a></div>
+    <div><b>Contatti</b><a href="mailto:info@offdate.it">info@offdate.it</a><a href="https://www.instagram.com/offdate.it/">Instagram</a></div>
+  </div>
+  <div class="legal"><span>© 2026 Offdate · Milano</span><a href="/privacy/" style="color:inherit">Privacy</a><a href="/termini/" style="color:inherit">Termini</a></div>
+</div></footer>
+</body></html>
