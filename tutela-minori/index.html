@@ -3,42 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tutela dei minori · Offdate</title>
-<meta name="description" content="Offdate: meno chat, più serate vere. Se vi piacete scegliete la sera e il tavolo lo prenotiamo noi in un locale partner di Milano. Entra in lista d'attesa.">
-<meta property="og:title" content="Offdate · Meno chat, più serate vere">
+<title>Tutela dei minori · Duetto</title>
+<meta name="description" content="Duetto organizza primi appuntamenti a Milano: vi piacete, scegliete la sera e noi prenotiamo un tavolo per due. Entra in lista d'attesa.">
+<meta property="og:title" content="Duetto · Milano, usciamo?">
 <meta property="og:description" content="Partiamo da Milano. Entra in lista d'attesa.">
-<meta property="og:image" content="https://offdate.it/og.png?v=3">
+<meta property="og:image" content="https://offdate.it/og.png?v=9">
 <meta property="og:url" content="https://offdate.it/">
-<meta name="theme-color" content="#FFFCFA">
-<link rel="icon" href="/icon.png?v=3">
-<link rel="apple-touch-icon" href="/icon.png?v=3">
+<meta name="theme-color" content="#FFF3E6">
+<link rel="icon" href="/icon.png?v=8">
+<link rel="apple-touch-icon" href="/icon.png?v=8">
 <style>
   @font-face { font-family:'OffSerif'; src:url(/fonts/DMSerifDisplay-Regular.ttf) format('truetype'); font-display:swap; }
   @font-face { font-family:'OffSerif'; font-style:italic; src:url(/fonts/DMSerifDisplay-Italic.ttf) format('truetype'); font-display:swap; }
-  @font-face { font-family:'OffSans'; font-weight:400; src:url(/fonts/DMSans-Regular.ttf) format('truetype'); font-display:swap; }
-  @font-face { font-family:'OffSans'; font-weight:600; src:url(/fonts/DMSans-SemiBold.ttf) format('truetype'); font-display:swap; }
-  @font-face { font-family:'OffSans'; font-weight:700; src:url(/fonts/DMSans-Bold.ttf) format('truetype'); font-display:swap; }
-  :root { --bg:#FFFCFA; --text:#3B2230; --muted:#86626D; --primary:#E7795E; --accent:#E7795E; --soft:#FDE3D7; --cream:#FFF2EA; --card:#fff; --border:#F0D9CB; --grad:linear-gradient(135deg,#F6A17F,#DE5B67); }
+  @font-face { font-family:'OffSans'; font-weight:400; src:url(/fonts/Figtree-Regular.ttf) format('truetype'); font-display:swap; }
+  @font-face { font-family:'OffSans'; font-weight:600; src:url(/fonts/Figtree-SemiBold.ttf) format('truetype'); font-display:swap; }
+  @font-face { font-family:'OffSans'; font-weight:700; src:url(/fonts/Figtree-Bold.ttf) format('truetype'); font-display:swap; }
+  :root { --bg:#FFF3E6; --text:#600F20; --night:#600F20; --muted:#7A4A50; --primary:#E7795E; --accent:#600F20; --soft:#FFD1B8; --cream:#FFF3E6; --card:#fff; --border:#F0D5C3; }
   * { box-sizing:border-box; }
   html { scroll-behavior:smooth; scroll-padding-top:90px; }
   body { margin:0; background:var(--bg); color:var(--text); font:17px/1.6 'OffSans', -apple-system, BlinkMacSystemFont, sans-serif; -webkit-font-smoothing:antialiased; }
   .wrap { max-width:1080px; margin:0 auto; padding:0 20px; }
   .narrow { max-width:760px; }
-  h1, h2, h3, .serif { font-family:'OffSerif', serif; font-weight:400; }
+  h1, h2, h3, .serif { font-family:'OffSerif', serif; font-weight:400; letter-spacing:-.02em; color:var(--night); }
   h1 em, h2 em, h3 em { color:var(--primary); }
+  /* sui fondi albicocca o pesca il corsivo resta vino */
+  .apricot em, .join h2 em { color:inherit; }
   a { color:var(--accent); }
   p { margin:6px 0; } ul { padding-left:22px; } li { margin:4px 0; }
 
   /* intestazione fissa */
   .top { position:sticky; top:12px; z-index:20; margin:12px auto 0; max-width:1080px; padding:0 12px; }
-  .bar { display:flex; align-items:center; gap:12px; background:rgba(255,252,250,.86); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border:1px solid var(--border); border-radius:999px; padding:8px 8px 8px 12px; box-shadow:0 10px 30px rgba(59,34,48,.08); }
+  .bar { display:flex; align-items:center; gap:12px; background:rgba(255,243,230,.86); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border:1px solid var(--border); border-radius:999px; padding:8px 8px 8px 18px; box-shadow:0 10px 30px rgba(96,15,32,.08); }
   .brand { color:inherit; text-decoration:none; display:flex; align-items:center; gap:10px; font:26px/1 'OffSerif', serif; }
-  .brand i { color:var(--primary); }
-  .brand img { width:38px; height:38px; border-radius:10px; }
+  .wm { height:42px; width:auto; color:var(--night); display:block; }
   .bar nav { margin-left:auto; display:flex; gap:20px; font-size:15px; font-weight:600; }
   .bar nav a { color:var(--muted); text-decoration:none; }
   @media (max-width:760px) { .bar nav { display:none; } .bar .btn { margin-left:auto; } }
-  .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; text-decoration:none; font:700 16px/1 'OffSans', sans-serif; color:#fff; border:0; border-radius:999px; padding:13px 20px; cursor:pointer; background:var(--grad); box-shadow:0 8px 20px rgba(222,91,103,.25); white-space:nowrap; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; text-decoration:none; font:700 16px/1 'OffSans', sans-serif; color:var(--night); border:0; border-radius:999px; padding:13px 20px; cursor:pointer; background:var(--primary); white-space:nowrap; }
   .btn.big { font-size:18px; padding:17px 28px; }
   .btn.ghost { background:#fff; color:var(--text); border:1.5px solid var(--border); box-shadow:none; }
   .btn:disabled { opacity:.6; cursor:default; }
@@ -54,8 +55,7 @@
   /* piè di pagina */
   footer { margin-top:80px; border-top:1px solid var(--border); padding:56px 0 40px; }
   .fbrand { font:44px/1 'OffSerif', serif; display:flex; align-items:center; gap:14px; }
-  .fbrand img { width:56px; height:56px; border-radius:15px; }
-  .fbrand i { color:var(--primary); }
+  .fbrand .wm { height:62px; }
   .tag { font:italic 24px/1.3 'OffSerif', serif; color:var(--muted); margin:14px 0 22px; }
   .cols { display:grid; grid-template-columns:repeat(4, 1fr); gap:28px; margin:48px 0 32px; }
   @media (max-width:760px) { .cols { grid-template-columns:1fr 1fr; } }
@@ -67,24 +67,24 @@
 </head>
 <body>
 <div class="top"><div class="bar">
-  <a class="brand" href="/"><img src="/icon.png?v=3" alt=""><span>off<i>date</i></span></a>
+  <a class="brand" href="/"><svg class="wm" viewBox="0 60 306 88" role="img" aria-label="Duetto"><path fill="currentColor" fill-rule="evenodd" d="M46.2 87V66Q46.2 64 48.2 64H60.9Q62.9 64 62.9 66V113.7A29.9 29.9 0 1 1 46.2 86.8ZM20.15 113.20A12.9 13.1 0 1 1 45.95 113.20A12.9 13.1 0 1 1 20.15 113.20Z"/><path fill="currentColor" fill-rule="evenodd" d="M65.2 87Q65.2 85 67.2 85H80.4Q82.4 85 82.4 87V116.3A10.6 10.6 0 0 0 103.6 116.3V87Q103.6 85 105.6 85H119Q121 85 121 87V115.9A27.9 27.9 0 0 1 65.2 115.9Z"/><path fill="currentColor" fill-rule="evenodd" d="M174.4 117.9H139.6A11.35 11.35 0 0 0 158.6 124.6Q160.6 122.4 163 122.4H174.8Q176.8 122.4 176.2 124.6C173.2 136.2 163.6 143.7 150.6 143.7C133.8 143.7 122.8 130.6 122.8 113.9C122.8 97.2 133.8 84.1 150.4 84.1C163.4 84.1 173.2 92.2 175.7 104.2Q176.5 107.5 176.5 111V115.9Q176.5 117.9 174.4 117.9ZM140 107H160.2A10.45 10.45 0 0 0 140 107Z"/><path fill="currentColor" fill-rule="evenodd" d="M240.80 113.95A30.55 30.65 0 1 1 301.90 113.95A30.55 30.65 0 1 1 240.80 113.95ZM258.10 113.10A13 13.1 0 1 1 284.10 113.10A13 13.1 0 1 1 258.10 113.10Z"/><path fill="var(--primary)" fill-rule="evenodd" d="M179.3 84.6V69.4q0 -2 2 -2h13.1q2 0 2 2V84.6H211.5V69.4q0 -2 2 -2h13.1q2 0 2 2V84.6H240.6q2 0 2 2v10.8q0 2 -2 2H228.6V116a8.9 9.3 0 0 0 8.9 9.3h1.9q2 0 2 2v13q0 2 -2 2h-5.2a22.7 23.8 0 0 1 -22.7 -23.8V99.4H196.4V116a8.9 9.3 0 0 0 8.9 9.3h1.9q2 0 2 2v13q0 2 -2 2h-5.2a22.7 23.8 0 0 1 -22.7 -23.8V99.4H176.3q-2 0 -2 -2V86.6q0 -2 2 -2Z"/></svg></a>
   <nav><a href="/#come-funziona">Come funziona</a><a href="/#sicurezza">Sicurezza</a><a href="/#domande">Domande</a><a href="/#locali">Per i locali</a></nav>
   <a class="btn" href="/#lista">Entra in lista</a>
 </div></div>
-<main class="wrap narrow doc"><h1>Tutela dei minori</h1><p class="lead">Le regole di Offdate contro l’abuso e lo sfruttamento dei minori, e come segnalare un problema.</p>
+<main class="wrap narrow doc"><h1>Tutela dei minori</h1><p class="lead">Le regole di Duetto contro l’abuso e lo sfruttamento dei minori, e come segnalare un problema.</p>
 <h2>Tolleranza zero</h2>
-<p>Offdate vieta qualsiasi forma di abuso e sfruttamento sessuale dei minori (in inglese CSAE, child sexual abuse and exploitation). In particolare sono vietati:</p>
+<p>Duetto vieta qualsiasi forma di abuso e sfruttamento sessuale dei minori (in inglese CSAE, child sexual abuse and exploitation). In particolare sono vietati:</p>
 <ul><li>foto, immagini o testi che mostrano o descrivono minori in modo sessuale (CSAM), anche se disegnati o creati con l’intelligenza artificiale;</li>
-<li>l’adescamento di minori e ogni tentativo di contattarli o incontrarli attraverso Offdate;</li>
+<li>l’adescamento di minori e ogni tentativo di contattarli o incontrarli attraverso Duetto;</li>
 <li>ricatti, minacce, tratta o qualsiasi altro comportamento che metta in pericolo un minore;</li>
 <li>profili che promuovono, giustificano o cercano questi contenuti.</li></ul>
-<h2>Offdate è solo per maggiorenni</h2>
-<ul><li>Per usare Offdate bisogna avere almeno 18 anni. Chiediamo la data di nascita alla creazione del profilo e l’app non accetta chi è minorenne.</li>
+<h2>Duetto è solo per maggiorenni</h2>
+<ul><li>Per usare Duetto bisogna avere almeno 18 anni. Chiediamo la data di nascita alla creazione del profilo e l’app non accetta chi è minorenne.</li>
 <li>Le foto del profilo devono ritrarre chi si iscrive. Non sono ammesse foto di minori da soli.</li>
 <li>Se scopriamo o abbiamo motivo di credere che un account appartenga a un minore, lo chiudiamo.</li></ul>
 <h2>Come segnalare</h2>
 <ul><li>Dall’app: apri il profilo della persona o il vostro match, tocca il menu, poi “Segnala” e il motivo “Sembra minorenne”. Puoi anche bloccare la persona: non vi vedrete più.</li>
-<li>Per email: scrivi a <a href="mailto:info@offdate.it">info@offdate.it</a> con oggetto “Tutela minori”. Puoi farlo anche se non usi Offdate. Descrivi cosa è successo e il nome del profilo, ma non inviarci immagini di minori: anche solo inoltrarle può essere reato.</li>
+<li>Per email: scrivi a <a href="mailto:info@offdate.it">info@offdate.it</a> con oggetto “Tutela minori”. Puoi farlo anche se non usi Duetto. Descrivi cosa è successo e il nome del profilo, ma non inviarci immagini di minori: anche solo inoltrarle può essere reato.</li>
 <li>Se un minore è in pericolo adesso, chiama subito il 112. Per situazioni di rischio che riguardano bambini e ragazzi c’è anche il 114 Emergenza Infanzia.</li></ul>
 <h2>Cosa facciamo quando riceviamo una segnalazione</h2>
 <ul><li>Le segnalazioni che riguardano minori hanno la precedenza su tutte le altre e le guarda una persona, non un sistema automatico.</li>
@@ -93,18 +93,18 @@
 <h2>Contatto per la tutela dei minori</h2>
 <p>Responsabile: Andrea Biancardi. Email: <a href="mailto:info@offdate.it">info@offdate.it</a> (oggetto “Tutela minori”). Rispondiamo anche alle autorità e agli store delle app.</p>
 <h2>In English</h2>
-<p>Offdate is a dating app for adults only (18+). We have zero tolerance for child sexual abuse and exploitation (CSAE) and child sexual abuse material (CSAM). Minors are not allowed to create an account. Users can report and block any profile inside the app, or write to <a href="mailto:info@offdate.it">info@offdate.it</a>. When we become aware of prohibited content or behaviour we remove it, close the account and report it to the competent authorities. Child safety contact: Andrea Biancardi, <a href="mailto:info@offdate.it">info@offdate.it</a>.</p>
+<p>Duetto is a dating app for adults only (18+). We have zero tolerance for child sexual abuse and exploitation (CSAE) and child sexual abuse material (CSAM). Minors are not allowed to create an account. Users can report and block any profile inside the app, or write to <a href="mailto:info@offdate.it">info@offdate.it</a>. When we become aware of prohibited content or behaviour we remove it, close the account and report it to the competent authorities. Child safety contact: Andrea Biancardi, <a href="mailto:info@offdate.it">info@offdate.it</a>.</p>
 <p style="color:var(--muted);font-size:14px;margin-top:32px">Ultimo aggiornamento: 22 dicembre 2026</p></main>
 <footer><div class="wrap">
-  <div class="fbrand"><img src="/icon.png?v=3" alt=""><span>off<i>date</i></span></div>
-  <p class="tag">Spegni il telefono, vai all’appuntamento.</p>
+  <div class="fbrand"><svg class="wm" viewBox="0 60 306 88" role="img" aria-label="Duetto"><path fill="currentColor" fill-rule="evenodd" d="M46.2 87V66Q46.2 64 48.2 64H60.9Q62.9 64 62.9 66V113.7A29.9 29.9 0 1 1 46.2 86.8ZM20.15 113.20A12.9 13.1 0 1 1 45.95 113.20A12.9 13.1 0 1 1 20.15 113.20Z"/><path fill="currentColor" fill-rule="evenodd" d="M65.2 87Q65.2 85 67.2 85H80.4Q82.4 85 82.4 87V116.3A10.6 10.6 0 0 0 103.6 116.3V87Q103.6 85 105.6 85H119Q121 85 121 87V115.9A27.9 27.9 0 0 1 65.2 115.9Z"/><path fill="currentColor" fill-rule="evenodd" d="M174.4 117.9H139.6A11.35 11.35 0 0 0 158.6 124.6Q160.6 122.4 163 122.4H174.8Q176.8 122.4 176.2 124.6C173.2 136.2 163.6 143.7 150.6 143.7C133.8 143.7 122.8 130.6 122.8 113.9C122.8 97.2 133.8 84.1 150.4 84.1C163.4 84.1 173.2 92.2 175.7 104.2Q176.5 107.5 176.5 111V115.9Q176.5 117.9 174.4 117.9ZM140 107H160.2A10.45 10.45 0 0 0 140 107Z"/><path fill="currentColor" fill-rule="evenodd" d="M240.80 113.95A30.55 30.65 0 1 1 301.90 113.95A30.55 30.65 0 1 1 240.80 113.95ZM258.10 113.10A13 13.1 0 1 1 284.10 113.10A13 13.1 0 1 1 258.10 113.10Z"/><path fill="var(--primary)" fill-rule="evenodd" d="M179.3 84.6V69.4q0 -2 2 -2h13.1q2 0 2 2V84.6H211.5V69.4q0 -2 2 -2h13.1q2 0 2 2V84.6H240.6q2 0 2 2v10.8q0 2 -2 2H228.6V116a8.9 9.3 0 0 0 8.9 9.3h1.9q2 0 2 2v13q0 2 -2 2h-5.2a22.7 23.8 0 0 1 -22.7 -23.8V99.4H196.4V116a8.9 9.3 0 0 0 8.9 9.3h1.9q2 0 2 2v13q0 2 -2 2h-5.2a22.7 23.8 0 0 1 -22.7 -23.8V99.4H176.3q-2 0 -2 -2V86.6q0 -2 2 -2Z"/></svg></div>
+  <p class="tag">Dal vivo è un’altra storia.</p>
   <a class="btn" href="/#lista">Entra in lista d’attesa</a>
   <div class="cols">
-    <div><b>Offdate</b><a href="/#come-funziona">Come funziona</a><a href="/#chat">Perché niente chat</a><a href="/#sicurezza">Sicurezza</a><a href="/#domande">Domande</a></div>
-    <div><b>Per i locali</b><a href="/#locali">Diventa locale partner</a><a href="mailto:info@offdate.it?subject=Locale%20partner%20Offdate">Scrivici</a></div>
+    <div><b>Duetto</b><a href="/#come-funziona">Come funziona</a><a href="/#chat">E la chat?</a><a href="/#sicurezza">Sicurezza</a><a href="/#domande">Domande</a></div>
+    <div><b>Per i locali</b><a href="/#locali">Diventa locale partner</a><a href="mailto:info@offdate.it?subject=Locale%20partner%20Duetto">Scrivici</a></div>
     <div><b>Privacy</b><a href="/privacy/">Informativa privacy</a><a href="/termini/">Termini di servizio</a><a href="/tutela-minori/">Tutela dei minori</a><a href="/elimina-account/">Elimina account</a></div>
     <div><b>Contatti</b><a href="mailto:info@offdate.it">info@offdate.it</a><a href="https://www.instagram.com/offdate.it/">Instagram</a></div>
   </div>
-  <div class="legal"><span>© 2026 Offdate · Milano</span><a href="/privacy/" style="color:inherit">Privacy</a><a href="/termini/" style="color:inherit">Termini</a></div>
+  <div class="legal"><span>© 2026 Duetto · Milano</span><a href="/privacy/" style="color:inherit">Privacy</a><a href="/termini/" style="color:inherit">Termini</a></div>
 </div></footer>
 </body></html>
