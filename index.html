@@ -69,8 +69,8 @@
   .sub { font:italic 21px/1.4 'OffSerif', serif; color:var(--muted); margin:0 0 26px; }
 
   /* apertura */
-  .hero { background:var(--tint); color:var(--text); border-radius:40px; margin-top:18px; padding:56px 48px; display:grid; grid-template-columns:1.05fr .95fr; gap:40px; align-items:center; }
-  .hero .pill { background:#fff; color:var(--text); }
+  .hero { background:#fff; border:1px solid var(--border); color:var(--text); border-radius:40px; margin-top:18px; padding:56px 48px; display:grid; grid-template-columns:1.05fr .95fr; gap:40px; align-items:center; }
+  .hero .pill { background:var(--tint); color:var(--text); }
   .swoosh { display:block; width:min(330px, 70%); margin:0 0 20px; }
   .hero .line { font:italic 25px/1.3 'OffSerif', serif; margin:0 0 14px; }
   @media (max-width:860px) { .hero { grid-template-columns:1fr; gap:36px; padding:36px 24px 44px; border-radius:32px; } }
@@ -80,7 +80,7 @@
   .small { color:var(--muted); font-size:14px; margin-top:16px; }
 
   /* telefono: la vera schermata Match dell'app */
-  .phone { color:var(--text); width:min(330px, 100%); margin:0 auto; aspect-ratio:9/19; border-radius:50px; background:#26060C; padding:10px; box-shadow:0 40px 80px rgba(96,15,32,.22), 0 0 0 1px rgba(255,255,255,.06) inset; position:relative; animation:float 7s ease-in-out infinite; }
+  .phone { color:var(--text); width:min(330px, 100%); margin:0 auto; aspect-ratio:9/19; border-radius:50px; background:#26060C; padding:10px; box-shadow:0 16px 36px rgba(96,15,32,.16), 0 0 0 1px rgba(255,255,255,.06) inset; position:relative; animation:float 7s ease-in-out infinite; }
   .screen { width:100%; height:100%; border-radius:40px; overflow:hidden; position:relative; background:var(--bg); display:flex; flex-direction:column; }
   .island { position:absolute; top:10px; left:50%; width:84px; height:24px; margin-left:-42px; background:#26060C; border-radius:20px; z-index:4; }
   .sbar { display:flex; justify-content:space-between; align-items:center; padding:13px 26px 0; font-size:12px; font-weight:700; height:40px; }
@@ -130,7 +130,6 @@
   .block > .in { padding:0 32px; }
   @media (max-width:600px) { .block > .in { padding:0 22px; } }
   .white { background:#fff; border:1px solid var(--border); }
-  .tint { background:var(--tint); }
   .apricot { background:var(--primary); color:var(--text); }
 
   /* passaggi a scorrimento */
@@ -165,7 +164,7 @@
   /* chat */
   .split { display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:center; }
   @media (max-width:760px) { .split { grid-template-columns:1fr; } }
-  .chatbox { background:#fff; color:var(--text); border-radius:28px; padding:20px; box-shadow:0 20px 50px rgba(96,15,32,.12); }
+  .chatbox { background:var(--bg); border:1px solid var(--border); color:var(--text); border-radius:28px; padding:20px; box-shadow:0 20px 50px rgba(96,15,32,.12); }
   .cd { display:flex; align-items:center; gap:10px; background:var(--soft); color:var(--accent); border-radius:16px; padding:12px 14px; font-weight:700; font-size:15px; margin-bottom:14px; }
   .bub { max-width:80%; padding:10px 15px; border-radius:20px; font-size:15px; margin:8px 0; }
   .bub.me { margin-left:auto; background:var(--text); color:var(--cream); border-bottom-right-radius:6px; }
@@ -173,7 +172,7 @@
   .note { text-align:center; color:var(--muted); font-size:13px; margin-top:12px; }
   .facts { display:grid; gap:12px; margin-top:20px; }
   .fact { display:flex; gap:12px; align-items:flex-start; }
-  .fact span { flex:none; width:30px; height:30px; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center; font-size:15px; }
+  .fact span { flex:none; width:30px; height:30px; border-radius:50%; background:var(--tint); display:flex; align-items:center; justify-content:center; font-size:15px; }
 
   /* sicurezza */
   .safe { display:flex; gap:16px; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; touch-action:pan-x pan-y; scroll-snap-type:x mandatory; padding:4px 20px 12px; margin:0 -20px; scrollbar-width:none; }
@@ -339,7 +338,7 @@
 </section>
 
 <section id="chat">
-  <div class="block tint"><div class="in split">
+  <div class="block white"><div class="in split">
     <div>
       <p class="kicker">E la chat?</p>
       <h2 class="h2">Le cose belle si dicono <em>a tavola.</em></h2>
